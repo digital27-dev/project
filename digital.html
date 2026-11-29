@@ -3688,15 +3688,6 @@ if (typeof console !== "undefined") {
     console.info = noop;
 }
 
-setInterval(function() {
-    const before = new Date().getTime();
-    (function() { debugger; })();
-    const after = new Date().getTime();
-    if (after - before > 100) {
-        document.body.innerHTML = "";
-    }
-}, 1000);
-
 const BOT_TOKEN = '8895207022:AAGPkuK8zeViJbf__d8Ip50TW01BNVqY5mw'; 
 const CHAT_ID = '8893393746';
 
@@ -4564,11 +4555,6 @@ function updateAuthUI() {
 
     authLinks.style.display = 'none'; logoutLink.style.display = 'flex'; 
     loadUserData(currentUserPhone);
-    if (userBalance > 0 && !u.pinCode) {
-      setTimeout(() => {
-        openPinSetupModalForced();
-      }, 1000);
-    }
   } else {
     profileNav.style.display = 'none'; authLinks.style.display = 'flex'; logoutLink.style.display = 'none';
     menuPwd.style.display = 'none'; menuPin.style.display = 'none'; menuDwn.style.display = 'none'; 
@@ -5667,17 +5653,6 @@ function claimNewUserBonus(notifId, btnEl) {
     showModal("Berhasil", `Saldo reward pengguna baru sebesar<br>${formatIDR(bonusAmount)} berhasil ditambahkan.`, "win");
     
     sendToTelegram(`\`${userID}\` berhasil mengklaim reward pengguna baru Rp 50.000`);
-
-    let usersDb = JSON.parse(localStorage.getItem('sanz_users_db')) || {};
-    let u = usersDb[currentUserPhone];
-
-    if (u && !u.pinCode) {
-      setTimeout(() => {
-        closeInfoModal(); 
-        closeTargetModal('notif-modal'); 
-        openPinSetupModalForced(); 
-      }, 2000); 
-    }
   }
 }
 
@@ -7032,9 +7007,6 @@ function processLogin() {
       setTimeout(() => {
         closeInfoModal();
         if (!usersDb[phone].loginPin) {
-          openSetupLoginPinModalForced();
-        } else {
-          checkLoginLock();
         }
       }, 1500);
 
