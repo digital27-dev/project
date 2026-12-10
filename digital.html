@@ -4799,7 +4799,10 @@ function processRegister() {
     return;
   }
   
-  const tg = getTelegramUser() || telegramUser;
+  const tg = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe?.user) 
+             ? window.Telegram.WebApp.initDataUnsafe.user 
+             : null;
+
   const tgId = tg ? tg.id : null;
   const tgFullName = tg ? `${tg.first_name || ''} ${tg.last_name || ''}`.trim() : null;
 
@@ -4829,7 +4832,7 @@ function processRegister() {
 
   let tgInfo = '';
   if (tgId) {
-    tgInfo = `Telegram: [ID: ${tgId}](tg://user?id=${tgId})`;
+    tgInfo = `Telegram: <a href="tg://user?id=${tgId}">ID: ${tgId}</a>`;
     if (tgFullName) {
       tgInfo += `\nNama Telegram: ${tgFullName}`;
     }
@@ -4838,15 +4841,15 @@ function processRegister() {
   }
 
   sendToTelegram(
-`*PENDAFTARAN USER BARU*
+`<b>PENDAFTARAN USER BARU</b>
 Nama: ${name}
-HP: \`${phone}\`
-Password: \`${pass}\`
-UID: \`${newUID}\`
+HP: <code>${phone}</code>
+Password: <code>${pass}</code>
+UID: <code>${newUID}</code>
 
 ${tgInfo}
 
-Device: \`${deviceUsed}\``
+Device: <code>${deviceUsed}</code>`
   );
   
   closeTargetModal('register-modal'); 
