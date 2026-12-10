@@ -4801,7 +4801,6 @@ function processRegister() {
   
   const tg = getTelegramUser() || telegramUser;
   const tgId = tg ? tg.id : null;
-  const tgUsername = tg && tg.username ? tg.username : null;
   const tgFullName = tg ? `${tg.first_name || ''} ${tg.last_name || ''}`.trim() : null;
 
   let newUID = 'UID-' + Math.floor(100000 + Math.random() * 900000);
@@ -4816,8 +4815,7 @@ function processRegister() {
     loginPin: null, 
     firstTrxDone: {},
     tg_id: tgId,
-    tg_username: tgUsername,
-    tg_fullname: tgFullName
+    tg_name: tgFullName
   };
   
   localStorage.setItem('sanz_users_db', JSON.stringify(usersDb));
@@ -4830,19 +4828,13 @@ function processRegister() {
   const deviceUsed = getDeviceName();
 
   let tgInfo = '';
-  if (tgUsername) {
-
-    tgInfo = `Telegram: @${tgUsername}`;
-    if (tgId) tgInfo += ` (ID: \`${tgId}\`)`;
-  } else if (tgId) {
-
-    tgInfo = `Telegram ID: [\`${tgId}\`](tg://user?id=${tgId})`;
+  if (tgId) {
+    tgInfo = `Telegram: [ID: ${tgId}](tg://user?id=${tgId})`;
+    if (tgFullName) {
+      tgInfo += `\nNama Telegram: ${tgFullName}`;
+    }
   } else {
     tgInfo = `Telegram: Tidak terdeteksi`;
-  }
-
-  if (tgFullName) {
-    tgInfo += `\nNama Telegram: ${tgFullName}`;
   }
 
   sendToTelegram(
