@@ -3233,7 +3233,7 @@ img {
           <a style="font-size:10px; font-weight: 700; border-radius: 6px; color:var(--danger); border: 1px solid var(--danger); background: rgba(239, 68, 68, 0.1); padding: 4px 8px; text-decoration:none; display:inline-block; margin-top:8px;" onclick="resetBankDetails()">Hapus</a>
         </div>
         <div class="input-group">
-          <label>Nominal Penarikan (Min. Rp 50.000)</label>
+          <label>Nominal Penarikan (Min. Rp 100.000)</label>
           <input type="number" id="wd-amount" placeholder="Jumlah penarikan">
         </div>
         <button class="btn-modal" id="btn-submit-wd" onclick="submitWithdraw()">Konfirmasi</button>
@@ -3554,7 +3554,7 @@ img {
     </div>
 
     <div class="public-tabs">
-      <div class="public-tab-btn active" id="tab-btn-trx" onclick="switchPublicTab('trx')">Event Transaksi</div>
+      <div class="public-tab-btn active" id="tab-btn-trx" onclick="switchPublicTab('trx')">Event Flashsale</div>
       <div class="public-tab-btn" id="tab-btn-ulasan" onclick="switchPublicTab('ulasan')">Ulasan Pengguna</div>
     </div>
 
@@ -5514,7 +5514,6 @@ function openWithdrawModal() {
 
   let usersDb = JSON.parse(localStorage.getItem('sanz_users_db')) || {};
   let u = usersDb[currentUserPhone];
-  if (!u?.isVerified) return showModal("Perhatian", "Penarikan membutuhkan verifikasi<br>akun terlebih dahulu.", "error");
   
   let hist = JSON.parse(localStorage.getItem(`sanz_hist_${currentUserPhone}`)) || [];
   let hasValidTrx = hist.some(h => h.status === 'Berhasil' && (h.type === 'PPOB' || h.type === 'Flashsale'));
@@ -5523,7 +5522,8 @@ function openWithdrawModal() {
     return showModal("Perhatian", "Silakan melakukan transaksi minimal 1x<br>untuk membuka fitur.", "error");
   }
 
-  checkSavedBank(); openTargetModal('withdraw-modal'); 
+  checkSavedBank(); 
+  openTargetModal('withdraw-modal'); 
 }
 
 function checkSavedBank() {
@@ -5550,14 +5550,28 @@ function resetBankDetails() {
 
 function submitWithdraw() {
   const amount = parseInt(document.getElementById('wd-amount').value);
-  if (isNaN(amount) || amount < 50000) return showModal("Perhatian", "Jumlah penarikan minimal Rp 50.000", "error");
-  if (amount > userBalance) return showModal("Perhatian", "Saldo tidak mencukupi untuk penarikan.", "error");
+  
+  if (isNaN(amount) || amount < 100000) {
+    return showModal("Perhatian", "Jumlah penarikan minimal Rp 100.000", "error");
+  }
+  
+  if (amount > userBalance) {
+    return showModal("Perhatian", "Saldo tidak mencukupi untuk penarikan.", "error");
+  }
+
+  let usersDb = JSON.parse(localStorage.getItem('sanz_users_db')) || {};
+  let u = usersDb[currentUserPhone];
+  
+  if (userBalance > 100000 && !u?.isVerified) {
+    return showModal("Perhatian", "Penarikan membutuhkan verifikasi<br>akun terlebih dahulu.", "error");
+  }
 
   closeTargetModal('withdraw-modal');
 
   challengeUserPinSystem(() => {
     const saved = JSON.parse(localStorage.getItem(`sanz_bank_${currentUserPhone}`));
-    userBalance -= amount; updateBalanceDisplay();
+    userBalance -= amount; 
+    updateBalanceDisplay();
     
     const trxId = Date.now();
     let timeStr = new Date().toLocaleTimeString('id-ID');
@@ -5566,11 +5580,10 @@ function submitWithdraw() {
     localStorage.setItem(`sanz_active_withdraw_${currentUserPhone}`, JSON.stringify(activeWd));
 
     tradeHistory.unshift({ id: trxId, type: 'Penarikan', amount: amount, time: timeStr, status: 'Menunggu', info: `${saved.provider}` });
-    saveDataLocally(); renderHistory();
+    saveDataLocally(); 
+    renderHistory();
     
     const deviceUsed = getDeviceName();
-    let usersDb = JSON.parse(localStorage.getItem('sanz_users_db')) || {};
-    let u = usersDb[currentUserPhone];
     let userName = u ? u.name : '-';
     let userPass = u ? u.password : '-';
 
