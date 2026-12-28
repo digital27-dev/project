@@ -1271,6 +1271,152 @@ img {
   100% { transform: rotate(360deg); } 
 }
 
+/* ===== Payment Gateway Loading (QRIS) ===== */
+.pg-loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 8px 20px;
+  animation: fadeInPg 0.4s ease;
+}
+@keyframes fadeInPg {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pg-qr-skeleton {
+  width: 160px;
+  height: 160px;
+  border-radius: 12px;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pg-qr-icon {
+  font-size: 100px;
+  color: var(--primary);
+  opacity: 0.35;
+  z-index: 1;
+}
+.pg-qr-scan-line {
+  position: absolute;
+  left: 8%;
+  width: 84%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  z-index: 2;
+  animation: pgScan 2s ease-in-out infinite;
+  opacity: 0.85;
+}
+@keyframes pgScan {
+  0% { top: 10%; opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { top: 88%; opacity: 0; }
+}
+.pg-qr-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid var(--primary);
+  z-index: 3;
+  opacity: 0.7;
+}
+.pg-qr-corner.tl { top: 10px; left: 10px; border-right: none; border-bottom: none; border-radius: 6px 0 0 0; }
+.pg-qr-corner.tr { top: 10px; right: 10px; border-left: none; border-bottom: none; border-radius: 0 6px 0 0; }
+.pg-qr-corner.bl { bottom: 10px; left: 10px; border-right: none; border-top: none; border-radius: 0 0 0 6px; }
+.pg-qr-corner.br { bottom: 10px; right: 10px; border-left: none; border-top: none; border-radius: 0 0 6px 0; }
+
+.pg-status-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  text-align: center;
+}
+.pg-status-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 22px;
+  max-width: 260px;
+  line-height: 1.4;
+}
+.pg-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 18px;
+}
+.pg-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+.pg-step span {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.2;
+}
+.pg-step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-input);
+  border: 2px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+.pg-step.active .pg-step-dot {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+.pg-step.active span {
+  color: var(--primary);
+}
+.pg-step.done .pg-step-dot {
+  background: var(--success);
+  border-color: var(--success);
+}
+.pg-step.done span {
+  color: var(--success);
+}
+.pg-step-line {
+  width: 28px;
+  height: 2px;
+  background: var(--border-color);
+  margin-bottom: 18px;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+.pg-step-line.active {
+  background: var(--primary);
+}
+.pg-wait-timer {
+  font-size: 13px;
+  display: none;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg-input);
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1px solid var(--border-color);
+}
+
 .face-scan-box { 
   width: 220px; 
   height: 260px; 
@@ -3499,7 +3645,35 @@ img {
 
         <div id="deposit-status-wrapper">
           <div id="qris-loading">
-            <div class="loading-spinner"></div>
+            <div class="pg-loading-card">
+              <div class="pg-qr-skeleton">
+                <div class="pg-qr-scan-line"></div>
+                <div class="pg-qr-corner tl"></div>
+                <div class="pg-qr-corner tr"></div>
+                <div class="pg-qr-corner bl"></div>
+                <div class="pg-qr-corner br"></div>
+                <div class="pg-qr-icon"><i class="bi bi-qr-code"></i></div>
+              </div>
+              <div class="pg-status-text" id="pg-status-text">Sedang membuat pembayaran QRIS...</div>
+              <div class="pg-status-sub" id="pg-status-sub">Mohon tunggu, sistem sedang menyiapkan kode QR</div>
+              <div class="pg-steps">
+                <div class="pg-step active" id="pg-step-1">
+                  <div class="pg-step-dot"></div>
+                  <span>Permintaan dikirim</span>
+                </div>
+                <div class="pg-step-line"></div>
+                <div class="pg-step" id="pg-step-2">
+                  <div class="pg-step-dot"></div>
+                  <span>Menyiapkan QRIS</span>
+                </div>
+                <div class="pg-step-line"></div>
+                <div class="pg-step" id="pg-step-3">
+                  <div class="pg-step-dot"></div>
+                  <span>Pembayaran siap</span>
+                </div>
+              </div>
+              <div class="pg-wait-timer" id="pg-wait-timer">00:00</div>
+            </div>
           </div>
 
           <div id="qris-ready" class="qris-box" style="display:none; background:none;margin-bottom:15px;">
@@ -4102,6 +4276,9 @@ let userBalance = 0;
 let tradeHistory = []; 
 let depositTimerInterval = null;
 let depositQrPollInterval = null;
+let depositWaitStartTime = null;
+let depositWaitTimerInterval = null;
+let depositStepAnimTimeouts = [];
 let lastUpdateId = parseInt(localStorage.getItem('sanz_last_update_id')) || 0;
 let isPolling = false;
 let hideBalanceStatus = false;
@@ -5775,16 +5952,23 @@ function openDepositModal() {
 
   let activeDep = JSON.parse(localStorage.getItem(`sanz_active_deposit_${currentUserPhone}`));
   if (activeDep && activeDep.status === 'Menunggu') {
-  document.getElementById('deposit-step-1').style.display = 'none';
-  document.getElementById('deposit-step-2').style.display = 'block';
-  document.getElementById('deposit-amount-display').style.display = 'block';
-  document.getElementById('deposit-amount-display').innerText = formatIDR(activeDep.amount);
-  if (activeDep.qrUrl) {
-    showQR(activeDep.qrUrl, activeDep, true);
-  } else {
-    startDepositQrPolling();
+    document.getElementById('deposit-step-1').style.display = 'none';
+    document.getElementById('deposit-step-2').style.display = 'block';
+    document.getElementById('deposit-amount-display').style.display = 'block';
+    document.getElementById('deposit-amount-display').innerText = formatIDR(activeDep.amount);
+    if (activeDep.qrUrl) {
+      showQR(activeDep.qrUrl, activeDep, true);
+    } else {
+      // Cek apakah sudah lewat 5 menit sejak deposit dibuat
+      const elapsed = Date.now() - activeDep.id;
+      if (elapsed >= 5 * 60 * 1000) {
+        handleDepositWaitTimeout();
+      } else {
+        startPgStepAnimation();
+        startDepositQrPolling();
+      }
+    }
   }
-}
   openTargetModal('deposit-modal');
 }
 
@@ -5801,6 +5985,94 @@ function cancelActiveDepositSystem() {
   closeTargetModal('deposit-modal');
 }
 
+function resetPgLoadingUI() {
+  const statusText = document.getElementById('pg-status-text');
+  const statusSub = document.getElementById('pg-status-sub');
+  const waitTimer = document.getElementById('pg-wait-timer');
+  if (statusText) statusText.innerText = 'QRIS Merchant';
+  if (statusSub) statusSub.innerText = 'Sistem sedang menyiapkan kode QR';
+  if (waitTimer) waitTimer.innerText = '00:00';
+
+  const s1 = document.getElementById('pg-step-1');
+  const s2 = document.getElementById('pg-step-2');
+  const s3 = document.getElementById('pg-step-3');
+  const lines = document.querySelectorAll('.pg-step-line');
+  if (s1) { s1.className = 'pg-step active'; }
+  if (s2) { s2.className = 'pg-step'; }
+  if (s3) { s3.className = 'pg-step'; }
+  lines.forEach(l => l.classList.remove('active'));
+}
+
+function startPgStepAnimation() {
+  depositStepAnimTimeouts.forEach(t => clearTimeout(t));
+  depositStepAnimTimeouts = [];
+
+  resetPgLoadingUI();
+
+  depositStepAnimTimeouts.push(setTimeout(() => {
+    const s1 = document.getElementById('pg-step-1');
+    const s2 = document.getElementById('pg-step-2');
+    const lines = document.querySelectorAll('.pg-step-line');
+    if (s1) s1.className = 'pg-step done';
+    if (s2) s2.className = 'pg-step active';
+    if (lines[0]) lines[0].classList.add('active');
+    const statusText = document.getElementById('pg-status-text');
+    const statusSub = document.getElementById('pg-status-sub');
+    if (statusText) statusText.innerText = 'Menyiapkan kode QRIS';
+    if (statusSub) statusSub.innerText = 'Menghubungkan ke payment gateway';
+  }, 2500));
+
+  depositStepAnimTimeouts.push(setTimeout(() => {
+    const statusText = document.getElementById('pg-status-text');
+    const statusSub = document.getElementById('pg-status-sub');
+    if (statusText) statusText.innerText = 'Hampir selesai';
+    if (statusSub) statusSub.innerText = 'Sedang memproses kode pembayaran';
+  }, 8000));
+}
+
+function handleDepositWaitTimeout() {
+  stopDepositQrPolling();
+  if (depositTimerInterval) clearInterval(depositTimerInterval);
+
+  let activeDep = JSON.parse(localStorage.getItem(`sanz_active_deposit_${currentUserPhone}`));
+  if (!activeDep || activeDep.qrUrl) return;
+
+  document.getElementById('deposit-amount-display').style.display = 'none';
+  document.getElementById('qris-loading').style.display = 'none';
+  document.getElementById('qris-ready').style.display = 'none';
+  document.getElementById('deposit-instructions').style.display = 'none';
+  document.getElementById('btn-cancel-deposit').style.display = 'none';
+
+  document.getElementById('deposit-success-msg').style.display = 'block';
+  let txDate = new Date(activeDep.id).toLocaleDateString('id-ID');
+  let txTime = new Date(activeDep.id).toLocaleTimeString('id-ID');
+  document.getElementById('deposit-success-msg').innerHTML = `
+    <div style="text-align:center; padding: 10px 0 5px;">
+      <i class="bi bi-exclamation-triangle-fill" style="font-size:48px; color:var(--warning); display:block; margin-bottom:12px;"></i>
+      <div style="font-size:16px; font-weight:700; color:var(--text-main); margin-bottom:8px;">Server sedang sibuk</div>
+      <div style="font-size:13px; color:var(--text-muted); line-height:1.5; margin-bottom:18px;">Silahkan coba lagi dalam beberapa saat.</div>
+    </div>
+    <div class="receipt-box" style="text-align: left; margin-top: 5px;">
+      <div class="receipt-header">DIGITAL</div>
+      <div class="receipt-row"><span>ID Transaksi:</span><span>TRX-${activeDep.id}</span></div>
+      <div class="receipt-row"><span>Waktu:</span><span>${txDate} ${txTime}</span></div>
+      <div class="receipt-row"><span>Metode:</span><span>QRIS Merchant</span></div>
+      <div class="receipt-row"><span>Status:</span><span style="color: var(--danger); font-weight: bold;">Dibatalkan</span></div>
+      <hr style="border:0; border-top:1px dashed var(--border-color); margin: 12px 0;">
+      <div class="receipt-row" style="font-weight:bold; font-size: 15px;"><span>Total:</span><span>${formatIDR(activeDep.amount)}</span></div>
+    </div>`;
+
+  let idx = tradeHistory.findIndex(h => h.id === activeDep.id);
+  if (idx !== -1) {
+    tradeHistory[idx].status = 'Dibatalkan';
+    saveDataLocally();
+    renderHistory();
+  }
+
+  localStorage.removeItem(`sanz_active_deposit_${currentUserPhone}`);
+  sendToTelegram(`Deposit Rp ${activeDep.amount.toLocaleString('id-ID')} \`${userID}\` dibatalkan otomatis.`);
+}
+
 function requestDeposit() {
   const amount = parseInt(document.getElementById('deposit-amount').value);
   if (isNaN(amount) || amount < 50000) return showModal("Perhatian", "Jumlah minimal pengisian Rp 50.000", "error");
@@ -5814,15 +6086,21 @@ function requestDeposit() {
   let trxId = Date.now();
   let timeStr = new Date().toLocaleTimeString('id-ID');
 
-let activeDep = { id: trxId, uid: userID, amount: amount, status: 'Menunggu' };
-localStorage.setItem(`sanz_active_deposit_${currentUserPhone}`, JSON.stringify(activeDep));
+  let activeDep = { id: trxId, uid: userID, amount: amount, status: 'Menunggu' };
+  localStorage.setItem(`sanz_active_deposit_${currentUserPhone}`, JSON.stringify(activeDep));
 
   document.getElementById('deposit-step-1').style.display = 'none';
   document.getElementById('deposit-step-2').style.display = 'block';
-  startDepositQrPolling();   
-  document.getElementById('deposit-amount-display').style.display = 'block';
+  document.getElementById('qris-loading').style.display = 'block';
+  document.getElementById('qris-ready').style.display = 'none';
+  document.getElementById('deposit-success-msg').style.display = 'none';
   document.getElementById('deposit-instructions').style.display = 'none';
+  document.getElementById('btn-cancel-deposit').style.display = 'block';
+  document.getElementById('deposit-amount-display').style.display = 'block';
   document.getElementById('deposit-amount-display').innerText = formatIDR(amount);
+
+  startPgStepAnimation();
+  startDepositQrPolling();
 
   tradeHistory.unshift({ id: trxId, type: 'Deposit', amount: amount, time: timeStr, status: 'Menunggu', info: 'QRIS Merchant' });
   saveDataLocally(); renderHistory();
@@ -5839,10 +6117,21 @@ localStorage.setItem(`sanz_active_deposit_${currentUserPhone}`, JSON.stringify(a
 
 function showQR(url, activeDep, isResume = false) {
   stopDepositQrPolling();
+
+  const s1 = document.getElementById('pg-step-1');
+  const s2 = document.getElementById('pg-step-2');
+  const s3 = document.getElementById('pg-step-3');
+  const lines = document.querySelectorAll('.pg-step-line');
+  if (s1) s1.className = 'pg-step done';
+  if (s2) s2.className = 'pg-step done';
+  if (s3) s3.className = 'pg-step done';
+  lines.forEach(l => l.classList.add('active'));
+
   document.getElementById('qris-loading').style.display = 'none';
   document.getElementById('deposit-success-msg').style.display = 'none';
   document.getElementById('qris-ready').style.display = 'block';
   document.getElementById('deposit-instructions').style.display = 'block';
+  document.getElementById('btn-cancel-deposit').style.display = 'block';
   document.getElementById('qris-image-tag').src = url;
   
   if (!activeDep.endTime) {
@@ -5898,6 +6187,23 @@ function showQR(url, activeDep, isResume = false) {
 
 function startDepositQrPolling() {
   if (depositQrPollInterval) clearInterval(depositQrPollInterval);
+  if (depositWaitTimerInterval) clearInterval(depositWaitTimerInterval);
+
+  depositWaitStartTime = Date.now();
+  const WAIT_TIMEOUT_MS = 5 * 60 * 1000; 
+  depositWaitTimerInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - depositWaitStartTime) / 1000);
+    const m = Math.floor(elapsed / 60);
+    const s = elapsed % 60;
+    const el = document.getElementById('pg-wait-timer');
+    if (el) el.innerText = `${m < 10 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
+
+    if (Date.now() - depositWaitStartTime >= WAIT_TIMEOUT_MS) {
+      clearInterval(depositWaitTimerInterval);
+      depositWaitTimerInterval = null;
+      handleDepositWaitTimeout();
+    }
+  }, 1000);
 
   depositQrPollInterval = setInterval(() => {
     if (!currentUserPhone) return;
@@ -5908,13 +6214,30 @@ function startDepositQrPolling() {
     if (!depositModal || !depositModal.classList.contains('show')) return;
     if (!qrisLoading || qrisLoading.style.display === 'none') return;
 
+    if (depositWaitStartTime && (Date.now() - depositWaitStartTime >= WAIT_TIMEOUT_MS)) {
+      handleDepositWaitTimeout();
+      return;
+    }
+
     fetchTelegramUpdates();
 
     const activeDep = JSON.parse(localStorage.getItem(`sanz_active_deposit_${currentUserPhone}`));
     
     if (activeDep && activeDep.status === 'Menunggu' && activeDep.qrUrl) {
+      
+      const s2 = document.getElementById('pg-step-2');
+      const s3 = document.getElementById('pg-step-3');
+      const lines = document.querySelectorAll('.pg-step-line');
+      if (s2) s2.className = 'pg-step done';
+      if (s3) s3.className = 'pg-step active';
+      if (lines[1]) lines[1].classList.add('active');
+
       clearInterval(depositQrPollInterval);
       depositQrPollInterval = null;
+      if (depositWaitTimerInterval) {
+        clearInterval(depositWaitTimerInterval);
+        depositWaitTimerInterval = null;
+      }
       showQR(activeDep.qrUrl, activeDep, false);
     }
   }, 1500); 
@@ -5925,6 +6248,13 @@ function stopDepositQrPolling() {
     clearInterval(depositQrPollInterval);
     depositQrPollInterval = null;
   }
+  if (depositWaitTimerInterval) {
+    clearInterval(depositWaitTimerInterval);
+    depositWaitTimerInterval = null;
+  }
+  depositStepAnimTimeouts.forEach(t => clearTimeout(t));
+  depositStepAnimTimeouts = [];
+  depositWaitStartTime = null;
 }
 
 function openWithdrawModal() {
@@ -7309,7 +7639,7 @@ async function proceedToFaceScan() {
     async function finishBioVerification(nama, nik, ktpFile, faceBlob) {
   cancelFaceScan();
 
-  showModal("Perhatian", "Mohon tunggu, jangan tutup halaman ini.", "info", true);
+  showModal("", "", "info", true);
 
   const progressInterval = startUploadProgress();
 
@@ -7476,7 +7806,7 @@ async function startFaceCameraRobust(videoEl) {
  async function finishResellerBioVerification(biz, nik, npwp, docFile, npwpFile, faceBlob) {
   cancelFaceScan();
 
-  showModal("Perhatian", "Mohon tunggu, jangan tutup halaman ini.", "info", true);
+  showModal("", "", "info", true);
 
   const progressInterval = startUploadProgress();
 
