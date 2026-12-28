@@ -3632,8 +3632,7 @@ img {
     </div>
 
     <div class="face-verify-title">
-      <h2>Verifikasi Wajah</h2>
-      <p>Posisikan wajah Anda di dalam area</p>
+      <h2>Verifikasi Akun</h2>
     </div>
 
     <div class="face-camera-wrapper">
@@ -7309,6 +7308,8 @@ async function proceedToFaceScan() {
     async function finishBioVerification(nama, nik, ktpFile, faceBlob) {
   cancelFaceScan();
 
+  showModal("Perhatian", "Mohon tunggu, jangan tutup halaman ini.", "info", true);
+
   const progressInterval = startUploadProgress();
 
   try {
@@ -7473,6 +7474,8 @@ async function startFaceCameraRobust(videoEl) {
 
  async function finishResellerBioVerification(biz, nik, npwp, docFile, npwpFile, faceBlob) {
   cancelFaceScan();
+
+  showModal("Perhatian", "Mohon tunggu, jangan tutup halaman ini.", "info", true);
 
   const progressInterval = startUploadProgress();
 
