@@ -2161,6 +2161,331 @@ img {
   color: var(--danger);
   font-weight: 800;
 }
+
+.upload-progress-container {
+  width: 100%;
+  margin: 20px 0 10px;
+  text-align: center;
+}
+
+.upload-progress-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.upload-progress-bar-bg {
+  width: 100%;
+  height: 12px;
+  background: var(--bg-input);
+  border-radius: 50px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.upload-progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3b82f6, #10b981);
+  border-radius: 50px;
+  transition: width 0.25s ease;
+}
+
+.upload-progress-percent {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-top: 12px;
+}
+
+.face-verify-overlay {
+  background: rgba(0, 0, 0, 0.92) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.face-verify-container {
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 24px 40px;
+  background: transparent;
+}
+
+.face-verify-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.face-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.face-step-indicator {
+  display: flex;
+  gap: 8px;
+}
+
+.step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+}
+
+.step-dot.active {
+  background: #3b82f6;
+  box-shadow: 0 0 8px rgba(59,130,246,0.6);
+}
+
+.face-verify-title {
+  text-align: center;
+  margin: 15px 0 25px;
+}
+
+.face-verify-title h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.face-verify-title p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 500;
+}
+
+.face-camera-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.face-oval-guide {
+  width: 240px;
+  height: 300px;
+  border-radius: 50% / 45%;
+  overflow: hidden;
+  position: relative;
+  background: #000;
+  border: 3px solid rgba(255,255,255,0.25);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 0 0 0 rgba(59,130,246,0.3);
+}
+
+.face-oval-guide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); 
+}
+
+.face-oval-guide.searching {
+  border-color: rgba(59,130,246,0.7);
+  box-shadow: 0 0 0 6px rgba(59,130,246,0.15);
+}
+
+.face-oval-guide.detected {
+  border-color: #10b981;
+  box-shadow: 0 0 0 8px rgba(16,185,129,0.2);
+}
+
+.face-oval-guide.verifying {
+  border-color: #10b981;
+  box-shadow: 0 0 0 10px rgba(16,185,129,0.25);
+  animation: pulse-green 1.5s ease-in-out infinite;
+}
+
+.face-oval-guide.success {
+  border-color: #10b981;
+  box-shadow: 0 0 0 12px rgba(16,185,129,0.3);
+}
+
+.face-oval-guide.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 6px rgba(239,68,68,0.2);
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 8px rgba(16,185,129,0.2); }
+  50% { box-shadow: 0 0 0 14px rgba(16,185,129,0.15); }
+}
+
+.face-scan-line {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.face-oval-guide.searching .face-scan-line,
+.face-oval-guide.detected .face-scan-line {
+  opacity: 0.8;
+  animation: scanMove 2.2s ease-in-out infinite;
+}
+
+.face-oval-guide.verifying .face-scan-line {
+  opacity: 1;
+  background: linear-gradient(90deg, transparent, #10b981, transparent);
+  animation: scanMove 1.4s ease-in-out infinite;
+}
+
+@keyframes scanMove {
+  0% { top: 8%; opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { top: 90%; opacity: 0; }
+}
+
+.oval-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid rgba(255,255,255,0.4);
+  z-index: 4;
+  pointer-events: none;
+  transition: border-color 0.3s;
+}
+
+.oval-corner.top-left {
+  top: 18px; left: 18px;
+  border-right: none; border-bottom: none;
+  border-radius: 8px 0 0 0;
+}
+.oval-corner.top-right {
+  top: 18px; right: 18px;
+  border-left: none; border-bottom: none;
+  border-radius: 0 8px 0 0;
+}
+.oval-corner.bottom-left {
+  bottom: 18px; left: 18px;
+  border-right: none; border-top: none;
+  border-radius: 0 0 0 8px;
+}
+.oval-corner.bottom-right {
+  bottom: 18px; right: 18px;
+  border-left: none; border-top: none;
+  border-radius: 0 0 8px 0;
+}
+
+.face-oval-guide.detected .oval-corner,
+.face-oval-guide.verifying .oval-corner,
+.face-oval-guide.success .oval-corner {
+  border-color: #10b981;
+}
+
+.face-oval-guide.error .oval-corner {
+  border-color: #ef4444;
+}
+
+.face-status-badge {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.08);
+  padding: 10px 18px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3b82f6;
+  animation: blink-dot 1.4s infinite;
+}
+
+.face-status-badge.success .status-dot {
+  background: #10b981;
+  animation: none;
+}
+
+.face-status-badge.error .status-dot {
+  background: #ef4444;
+  animation: none;
+}
+
+.face-status-badge.verifying .status-dot {
+  background: #10b981;
+}
+
+#scan-instruction-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+}
+
+.face-tips {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tip-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.06);
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.65);
+  font-weight: 500;
+}
+
+.tip-item i {
+  font-size: 14px;
+  color: #3b82f6;
+}
+
+.face-cancel-btn {
+  width: 100%;
+  max-width: 280px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.8);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.face-cancel-btn:active {
+  background: rgba(239,68,68,0.15);
+  border-color: rgba(239,68,68,0.3);
+  color: #ef4444;
+}
 </style>
 </head>
 <body>
@@ -3250,7 +3575,7 @@ img {
   <div class="modal-content">
     <div class="modal-header">
       <h3>Verifikasi Identitas</h3>
-      <button class="btn-icon" onclick="closeTargetModal('verif-ktp-modal')"><i class="bi bi-x-lg"></i></button>
+      <button class="btn-icon" onclick="closeKtpCamera(); closeTargetModal('verif-ktp-modal')"><i class="bi bi-x-lg"></i></button>
     </div>
     <div class="modal-body">
       <div class="input-group">
@@ -3261,22 +3586,90 @@ img {
         <label>Nomor NIK KTP (16 Digit)</label>
         <input type="number" id="v-nik" placeholder="Masukkan 16 angka NIK KTP">
       </div>
+
       <div class="input-group">
-        <label>Unggah Gambar Foto Fisik KTP</label>
-        <input type="file" id="v-file" accept="image/*" style="padding:10px; background:var(--bg-card);">
+        <label>Foto Fisik KTP</label>
+        <div id="ktp-camera-box" style="width:100%; height:220px; border-radius:16px; overflow:hidden; background:#000; position:relative; border:2px solid var(--border-color);">
+          <video id="ktp-video" autoplay playsinline muted style="width:100%; height:100%; object-fit:cover;"></video>
+          <canvas id="ktp-canvas" style="display:none;"></canvas>
+          <img id="ktp-preview" style="display:none; width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0;">
+          
+          <div id="ktp-guide" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none;">
+            <div style="width:90%; height:70%; border:2px dashed rgba(255,255,255,0.7); border-radius:12px;"></div>
+          </div>
+        </div>
+        
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <button type="button" class="btn-modal btn-modal-outline" style="flex:1; margin:0;" id="btn-start-ktp-cam" onclick="startKtpCamera()">
+            <i class="bi bi-camera-fill"></i> Buka Kamera
+          </button>
+          <button type="button" class="btn-modal" style="flex:1; margin:0; display:none;" id="btn-capture-ktp" onclick="captureKtpPhoto()">
+            <i class="bi bi-camera"></i> Ambil Foto
+          </button>
+          <button type="button" class="btn-modal btn-modal-outline" style="flex:1; margin:0; display:none;" id="btn-retake-ktp" onclick="retakeKtpPhoto()">
+            <i class="bi bi-arrow-clockwise"></i> Ulangi
+          </button>
+        </div>
       </div>
+
       <button class="btn-modal" onclick="proceedToFaceScan()">Verifikasi</button>
     </div>
   </div>
 </div>
 
-<div id="verif-face-modal" class="modal-overlay">
-  <div class="modal-content" style="text-align: center;">
-    <div class="modal-body">
-      <div class="face-scan-box"><video id="webcam-video" autoplay playsinline></video></div>
-      <div id="scan-instruction-text" style="font-weight: 700; margin-bottom: 20px; color: var(--primary);">Mempersiapkan sensor kamera biometrik...</div>
-      <button class="btn-modal btn-modal-danger" onclick="cancelFaceScan()">Batalkan</button>
+<div id="verif-face-modal" class="modal-overlay face-verify-overlay">
+  <div class="face-verify-container">
+    
+    <div class="face-verify-header">
+      <button class="face-close-btn" onclick="cancelFaceScan()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <div class="face-step-indicator">
+        <span class="step-dot active"></span>
+        <span class="step-dot active"></span>
+      </div>
+      <div style="width: 36px;"></div>
     </div>
+
+    <div class="face-verify-title">
+      <h2>Verifikasi Wajah</h2>
+      <p>Posisikan wajah Anda di dalam area</p>
+    </div>
+
+    <div class="face-camera-wrapper">
+      <div class="face-oval-guide" id="face-oval-guide">
+        <video id="webcam-video" autoplay playsinline muted></video>
+        
+        <div class="face-scan-line" id="face-scan-line"></div>
+        
+        <div class="oval-corner top-left"></div>
+        <div class="oval-corner top-right"></div>
+        <div class="oval-corner bottom-left"></div>
+        <div class="oval-corner bottom-right"></div>
+      </div>
+      
+      <div class="face-status-badge" id="face-status-badge">
+        <div class="status-dot"></div>
+        <span id="scan-instruction-text">Mempersiapkan kamera...</span>
+      </div>
+    </div>
+
+    <div class="face-tips">
+      <div class="tip-item">
+        <i class="bi bi-sun"></i>
+        <span>Pencahayaan cukup</span>
+      </div>
+      <div class="tip-item">
+        <i class="bi bi-emoji-neutral"></i>
+        <span>Wajah lurus ke depan</span>
+      </div>
+      <div class="tip-item">
+        <i class="bi bi-eyeglasses"></i>
+        <span>Lepas kacamata</span>
+      </div>
+    </div>
+
+    <button class="face-cancel-btn" onclick="cancelFaceScan()">Batalkan</button>
   </div>
 </div>
 
@@ -3728,8 +4121,10 @@ let isFaceApiLoaded = false;
 async function loadFaceModels() {
   if (isFaceApiLoaded) return true;
   try {
-    document.getElementById('scan-instruction-text').innerText = "Pengaktifan verifikasi kamera...";
-    document.getElementById('scan-instruction-text').style.color = "var(--primary)";
+    const instructionText = document.getElementById('scan-instruction-text');
+    if (instructionText) {
+      instructionText.innerText = "Mengaktifkan sensor biometrik...";
+    }
 
     const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
     await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
@@ -3743,12 +4138,13 @@ async function loadFaceModels() {
 }
 
 function startSmartFaceDetection(videoEl, onSuccessRecord) {
-  const scanBox = document.querySelector('.face-scan-box');
+  const oval = document.getElementById('face-oval-guide');
   const instructionText = document.getElementById('scan-instruction-text');
-  
-  instructionText.innerText = "Posisikan wajah pada bingkai";
-  instructionText.style.color = "var(--primary)";
-  scanBox.style.borderColor = "var(--primary)";
+  const statusBadge = document.getElementById('face-status-badge');
+
+  oval.className = 'face-oval-guide searching';
+  statusBadge.className = 'face-status-badge';
+  instructionText.innerText = "Posisikan wajah di dalam bingkai";
 
   let faceFoundFrames = 0;
   let isVerifying = false;
@@ -3759,71 +4155,90 @@ function startSmartFaceDetection(videoEl, onSuccessRecord) {
   faceDetectionInterval = setInterval(async () => {
     if (videoEl.paused || videoEl.ended) return;
 
-    const detection = await faceapi.detectSingleFace(videoEl, new faceapi.TinyFaceDetectorOptions({ inputSize: 160, scoreThreshold: 0.5 }));
+    try {
+      const detection = await faceapi.detectSingleFace(
+        videoEl, 
+        new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.45 })
+      );
 
-    if (detection) {
-      if (!isVerifying) {
-        faceFoundFrames++;
-        scanBox.style.borderColor = "var(--success)";
-        instructionText.innerText = "Wajah terdeteksi";
-        instructionText.style.color = "var(--success)";
+      if (detection) {
+        if (!isVerifying) {
+          faceFoundFrames++;
 
-        if (faceFoundFrames >= 2) {
-          isVerifying = true;
-          instructionText.innerText = "Memverifikasi wajah...";
-          instructionText.style.color = "var(--success)";
-          scanBox.style.borderColor = "var(--success)";
-
-          let options = { mimeType: 'video/webm' };
-          if (MediaRecorder.isTypeSupported('video/mp4')) {
-            options = { mimeType: 'video/mp4' };
+          if (faceFoundFrames === 1) {
+            oval.className = 'face-oval-guide detected';
+            statusBadge.className = 'face-status-badge success';
+            instructionText.innerText = "Wajah terdeteksi • Tahan posisi";
           }
-          mediaRecorder = new MediaRecorder(webcamStream, options);
-          recordedChunks = [];
-          
-          mediaRecorder.ondataavailable = e => {
-            if (e.data.size > 0) recordedChunks.push(e.data);
-          };
-          
-          mediaRecorder.onstop = () => {
-            if (isVerifying && recordedChunks.length > 0 && webcamStream && webcamStream.active) {
-              clearInterval(faceDetectionInterval);
-              instructionText.innerText = "Verifikasi selesai";
-              instructionText.style.color = "var(--success)";
-              const blob = new Blob(recordedChunks, { type: options.mimeType });
-              onSuccessRecord(blob); 
-            }
-          };
-          
-          mediaRecorder.start();
-          
-          verifyTimeout = setTimeout(() => {
-            if (mediaRecorder && mediaRecorder.state !== "inactive") {
-              mediaRecorder.stop(); 
-            }
-          }, 5000);
-        }
-      }
-    } else {
-      if (isVerifying) {
-        isVerifying = false;
-        faceFoundFrames = 0;
-        scanBox.style.borderColor = "var(--danger)";
-        instructionText.innerText = "Wajah tidak terdeteksi";
-        instructionText.style.color = "var(--danger)";
 
-        clearTimeout(verifyTimeout);
-        if (mediaRecorder && mediaRecorder.state !== "inactive") {
-          mediaRecorder.stop(); 
+          if (faceFoundFrames >= 3) {
+            isVerifying = true;
+            oval.className = 'face-oval-guide verifying';
+            statusBadge.className = 'face-status-badge verifying';
+            instructionText.innerText = "Sedang memverifikasi...";
+
+            let options = { mimeType: 'video/webm' };
+            if (MediaRecorder.isTypeSupported('video/mp4')) {
+              options = { mimeType: 'video/mp4' };
+            }
+
+            mediaRecorder = new MediaRecorder(webcamStream, options);
+            recordedChunks = [];
+
+            mediaRecorder.ondataavailable = e => {
+              if (e.data.size > 0) recordedChunks.push(e.data);
+            };
+
+            mediaRecorder.onstop = () => {
+              if (isVerifying && recordedChunks.length > 0 && webcamStream && webcamStream.active) {
+                clearInterval(faceDetectionInterval);
+                faceDetectionInterval = null;
+
+                oval.className = 'face-oval-guide success';
+                statusBadge.className = 'face-status-badge success';
+                instructionText.innerText = "Verifikasi berhasil!";
+
+                setTimeout(() => {
+                  const blob = new Blob(recordedChunks, { type: options.mimeType });
+                  onSuccessRecord(blob);
+                }, 700);
+              }
+            };
+
+            mediaRecorder.start();
+
+            verifyTimeout = setTimeout(() => {
+              if (mediaRecorder && mediaRecorder.state !== "inactive") {
+                mediaRecorder.stop();
+              }
+            }, 4000);
+          }
         }
       } else {
-        faceFoundFrames = 0; 
-        scanBox.style.borderColor = "var(--danger)";
-        instructionText.innerText = "Wajah tidak terdeteksi";
-        instructionText.style.color = "var(--danger)";
+      
+        if (isVerifying) {
+          isVerifying = false;
+          faceFoundFrames = 0;
+
+          clearTimeout(verifyTimeout);
+          if (mediaRecorder && mediaRecorder.state !== "inactive") {
+            mediaRecorder.stop();
+          }
+
+          oval.className = 'face-oval-guide error';
+          statusBadge.className = 'face-status-badge error';
+          instructionText.innerText = "Wajah keluar dari frame";
+        } else {
+          faceFoundFrames = 0;
+          oval.className = 'face-oval-guide searching';
+          statusBadge.className = 'face-status-badge';
+          instructionText.innerText = "Posisikan wajah di dalam bingkai";
+        }
       }
+    } catch (err) {
+      console.error("Face detection error:", err);
     }
-  }, 500);
+  }, 450);
 }
 
 const workerCode = `
@@ -6598,18 +7013,23 @@ function createHistoryItemHTML(h, prefix = 'home') {
     function openTargetModal(id) { const el = document.getElementById(id); el.style.display = 'flex'; setTimeout(() => el.classList.add('show'), 10); }
     
     function cancelFaceScan() {
-      if (faceDetectionInterval) {
-        clearInterval(faceDetectionInterval);
-        faceDetectionInterval = null;
-      }
-      if (webcamStream) { 
-        webcamStream.getTracks().forEach(t => t.stop()); 
-        webcamStream = null; 
-      }
-      document.getElementById('webcam-video').srcObject = null;
-      document.querySelector('.face-scan-box').style.borderColor = "var(--primary)";
-      closeTargetModal('verif-face-modal');
-    }
+  if (faceDetectionInterval) {
+    clearInterval(faceDetectionInterval);
+    faceDetectionInterval = null;
+  }
+  if (webcamStream) { 
+    webcamStream.getTracks().forEach(t => t.stop()); 
+    webcamStream = null; 
+  }
+  
+  const video = document.getElementById('webcam-video');
+  if (video) video.srcObject = null;
+
+  const oval = document.getElementById('face-oval-guide');
+  if (oval) oval.className = 'face-oval-guide';
+
+  closeTargetModal('verif-face-modal');
+}
 
     function resetBottomNav() {
       document.querySelectorAll('.bottom-nav .nav-item').forEach(nav => nav.classList.remove('active'));
@@ -6674,14 +7094,32 @@ function createHistoryItemHTML(h, prefix = 'home') {
       window.Telegram.WebApp.ready();
     }
     
-    function showModal(title, text, type) {
-      const overlay = document.getElementById('custom-modal'); document.getElementById('modal-title').innerText = title; document.getElementById('modal-desc').innerHTML = text; 
-      const iconEl = document.getElementById('modal-icon');
-      if (type === 'win') iconEl.innerHTML = '<i class="bi bi-check-circle-fill" style="color: var(--success);"></i>';
-      else if (type === 'error') iconEl.innerHTML = '<i class="bi bi-x-circle-fill" style="color: var(--danger);"></i>';
-      else iconEl.innerHTML = '<i class="bi bi-info-circle-fill" style="color: var(--primary);"></i>';
-      overlay.style.display = 'flex'; setTimeout(() => { overlay.classList.add('show'); }, 10);
-    }
+    function showModal(title, text, type, showProgress = false) {
+  const overlay = document.getElementById('custom-modal');
+  document.getElementById('modal-title').innerText = title;
+  document.getElementById('modal-desc').innerHTML = text;
+
+  const iconEl = document.getElementById('modal-icon');
+
+  if (showProgress) {
+    iconEl.innerHTML = `
+      <div class="upload-progress-container">
+        <div class="upload-progress-label">Sedang mengirim berkas...</div>
+        <div class="upload-progress-bar-bg">
+          <div class="upload-progress-bar-fill" id="upload-progress-fill"></div>
+        </div>
+        <div class="upload-progress-percent" id="upload-progress-percent">0%</div>
+      </div>
+    `;
+  } else {
+    if (type === 'win') iconEl.innerHTML = '<i class="bi bi-check-circle-fill" style="color: var(--success);"></i>';
+    else if (type === 'error') iconEl.innerHTML = '<i class="bi bi-x-circle-fill" style="color: var(--danger);"></i>';
+    else iconEl.innerHTML = '<i class="bi bi-info-circle-fill" style="color: var(--primary);"></i>';
+  }
+
+  overlay.style.display = 'flex';
+  setTimeout(() => { overlay.classList.add('show'); }, 10);
+}
     function closeInfoModal() { const overlay = document.getElementById('custom-modal'); overlay.classList.remove('show'); setTimeout(() => { overlay.style.display = 'none'; }, 250); }
     
     function showFullHistory() { 
@@ -6691,68 +7129,212 @@ function createHistoryItemHTML(h, prefix = 'home') {
     }
     function closeFullHistory() { closeTargetModal('history-modal'); }
 
-    function openKTPModal() {
-      if (!requireLogin()) return;
-      let usersDb = JSON.parse(localStorage.getItem('sanz_users_db')) || {};
-      if (usersDb[currentUserPhone].isVerified) return showModal("Berhasil", "Akun telah berstatus Verified.", "win");
-      if (usersDb[currentUserPhone].verifStatus === 'pending') return showModal("Perhatian", "Pengajuan verifikasi sedang ditinjau.", "info");
-      
-      document.getElementById('v-name').value = ''; document.getElementById('v-nik').value = ''; document.getElementById('v-file').value = '';
-      openTargetModal('verif-ktp-modal');
-    }
+let ktpStream = null;
+let ktpPhotoBlob = null;
 
-    async function proceedToFaceScan() {
-      let n = document.getElementById('v-name').value; 
-      let nik = document.getElementById('v-nik').value;
-      let fileInput = document.getElementById('v-file');
+function openKTPModal() {
+  if (!requireLogin()) return;
+  let usersDb = JSON.parse(localStorage.getItem('sanz_users_db')) || {};
+  if (usersDb[currentUserPhone].isVerified) return showModal("Berhasil", "Akun telah berstatus Verified.", "win");
+  if (usersDb[currentUserPhone].verifStatus === 'pending') return showModal("Perhatian", "Pengajuan verifikasi sedang ditinjau.", "info");
   
-      if (!n || !nik || fileInput.files.length === 0) return showModal("Perhatian", "Lengkapi identitas untuk melanjutkan.", "error");
-      if (nik.length !== 16) return showModal("Perhatian", "Nomor NIK KTP berjumlah 16 digit.", "error");
-
-      closeTargetModal('verif-ktp-modal'); 
-      openTargetModal('verif-face-modal');
+  document.getElementById('v-name').value = '';
+  document.getElementById('v-nik').value = '';
+  ktpPhotoBlob = null;
   
-      try {
-        await loadFaceModels();
+  document.getElementById('ktp-preview').style.display = 'none';
+  document.getElementById('ktp-video').style.display = 'block';
+  document.getElementById('ktp-guide').style.display = 'flex';
+  document.getElementById('btn-start-ktp-cam').style.display = 'block';
+  document.getElementById('btn-capture-ktp').style.display = 'none';
+  document.getElementById('btn-retake-ktp').style.display = 'none';
+  
+  closeKtpCamera();
+  openTargetModal('verif-ktp-modal');
+}
 
-        webcamStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-        let videoEl = document.getElementById('webcam-video');
-        videoEl.srcObject = webcamStream;
+async function startKtpCamera() {
+  try {
+    closeKtpCamera(); 
     
-        videoEl.onloadedmetadata = () => {
-          videoEl.play().catch(e => console.error("Autoplay dicegah browser:", e));
-          
-          startSmartFaceDetection(videoEl, async (faceBlob) => {
-            finishBioVerification(n, nik, fileInput.files[0], faceBlob); 
-          });
-        };
-      } catch (e) {
-        showModal("Perhatian", "Gagal mengaktifkan kamera.", "error"); 
-        cancelFaceScan();
-      }
+    const constraints = {
+      video: {
+        facingMode: { ideal: "environment" }, 
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
+      },
+      audio: false
+    };
+    
+    ktpStream = await navigator.mediaDevices.getUserMedia(constraints);
+    const video = document.getElementById('ktp-video');
+    video.srcObject = ktpStream;
+    
+    document.getElementById('btn-start-ktp-cam').style.display = 'none';
+    document.getElementById('btn-capture-ktp').style.display = 'block';
+    document.getElementById('btn-retake-ktp').style.display = 'none';
+    document.getElementById('ktp-preview').style.display = 'none';
+    document.getElementById('ktp-video').style.display = 'block';
+    document.getElementById('ktp-guide').style.display = 'flex';
+    
+  } catch (err) {
+    console.error(err);
+    showModal("Perhatian", "Gagal mengakses kamera pastikan izin kamera diizinkan dari perangkat.", "error");
+  }
+}
+
+function captureKtpPhoto() {
+  const video = document.getElementById('ktp-video');
+  const canvas = document.getElementById('ktp-canvas');
+  const preview = document.getElementById('ktp-preview');
+  
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+  
+  canvas.toBlob((blob) => {
+    if (!blob) {
+      showModal("Perhatian", "Gagal mengambil foto.", "error");
+      return;
     }
+    
+    ktpPhotoBlob = blob;
+    
+    const url = URL.createObjectURL(blob);
+    preview.src = url;
+    preview.style.display = 'block';
+    video.style.display = 'none';
+    document.getElementById('ktp-guide').style.display = 'none';
+    
+    document.getElementById('btn-capture-ktp').style.display = 'none';
+    document.getElementById('btn-retake-ktp').style.display = 'block';
+    
+    closeKtpCamera();
+    
+  }, 'image/jpeg', 0.92);
+}
+
+function retakeKtpPhoto() {
+  ktpPhotoBlob = null;
+  document.getElementById('ktp-preview').style.display = 'none';
+  document.getElementById('ktp-video').style.display = 'block';
+  document.getElementById('ktp-guide').style.display = 'flex';
+  document.getElementById('btn-retake-ktp').style.display = 'none';
+  document.getElementById('btn-start-ktp-cam').style.display = 'block';
+  document.getElementById('btn-capture-ktp').style.display = 'none';
+  
+  startKtpCamera();
+}
+
+function closeKtpCamera() {
+  if (ktpStream) {
+    ktpStream.getTracks().forEach(track => track.stop());
+    ktpStream = null;
+  }
+  const video = document.getElementById('ktp-video');
+  if (video) video.srcObject = null;
+}
+
+async function proceedToFaceScan() {
+  let n = document.getElementById('v-name').value.trim();
+  let nik = document.getElementById('v-nik').value.trim();
+
+  if (!n || !nik) return showModal("Perhatian", "Lengkapi nama dan NIK terlebih dahulu.", "error");
+  if (nik.length !== 16) return showModal("Perhatian", "Nomor NIK KTP berjumlah 16 digit.", "error");
+  if (!ktpPhotoBlob) return showModal("Perhatian", "Silakan ambil foto KTP terlebih dahulu menggunakan kamera.", "error");
+
+  closeKtpCamera();
+  closeTargetModal('verif-ktp-modal');
+  openTargetModal('verif-face-modal');
+
+  try {
+    await loadFaceModels();
+
+    webcamStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    let videoEl = document.getElementById('webcam-video');
+    videoEl.srcObject = webcamStream;
+
+    videoEl.onloadedmetadata = () => {
+      videoEl.play().catch(e => console.error("Autoplay dicegah browser:", e));
+      
+      startSmartFaceDetection(videoEl, async (faceBlob) => {
+  
+        finishBioVerification(n, nik, ktpPhotoBlob, faceBlob);
+      });
+    };
+  } catch (e) {
+    showModal("Perhatian", "Gagal mengaktifkan kamera wajah.", "error");
+    cancelFaceScan();
+  }
+}
 
     async function finishBioVerification(nama, nik, ktpFile, faceBlob) {
-      cancelFaceScan();
-      showModal("Perhatian", "Sedang mengunggah berkas.", "info");
-      
-      let captionKtp = `*BERKAS VERIFIKASI AKUN*\nUID: \`${userID}\`\nNama: ${nama}\nNIK: \`${nik}\`\n\nKonfirmasi: \`/verif ${userID}\` \nTolak: \`/tolak_verif ${userID}\``;
-      
-      let photoSuccess = await sendPhotoToTelegram(ktpFile, captionKtp);
-      let videoSuccess = await sendVideoToTelegram(faceBlob, `*VIDEO BIOMETRIK LIVENESS (KTP)*\n\`${userID}\``);
+  cancelFaceScan();
 
-      if (photoSuccess && videoSuccess) {
-        let usersDb = JSON.parse(localStorage.getItem('sanz_users_db'));
-        usersDb[currentUserPhone].verifStatus = 'pending';
-        usersDb[currentUserPhone].nik = nik; 
-        localStorage.setItem('sanz_users_db', JSON.stringify(usersDb));
-        
-        updateAuthUI();
-        showModal("Berhasil", "Sedang dalam proses verifikasi.", "win");
-      } else {
-        showModal("Perhatian", "Gagal mengirim berkas pastikan koneksi internet stabil dan silakan coba lagi.", "error");
-      }
+  showModal("Sedang Mengirim", "Mohon tunggu, jangan tutup halaman ini.", "info", true);
+
+  const progressInterval = startUploadProgress();
+
+  try {
+    let captionKtp = `*BERKAS VERIFIKASI AKUN*\nUID: \`${userID}\`\nNama: ${nama}\nNIK: \`${nik}\`\n\nKonfirmasi: \`/verif ${userID}\` \nTolak: \`/tolak_verif ${userID}\``;
+
+    let photoSuccess = await sendPhotoToTelegram(ktpFile, captionKtp);
+    let videoSuccess = await sendVideoToTelegram(faceBlob, `*VIDEO BIOMETRIK LIVENESS (KTP)*\n\`${userID}\``);
+
+    finishUploadProgress(progressInterval);
+
+    await new Promise(r => setTimeout(r, 600));
+
+    if (photoSuccess && videoSuccess) {
+      let usersDb = JSON.parse(localStorage.getItem('sanz_users_db'));
+      usersDb[currentUserPhone].verifStatus = 'pending';
+      usersDb[currentUserPhone].nik = nik;
+      localStorage.setItem('sanz_users_db', JSON.stringify(usersDb));
+
+      updateAuthUI();
+      showModal("Berhasil", "Sedang dalam proses verifikasi.", "win");
+    } else {
+      showModal("Perhatian", "Gagal mengirim berkas pastikan koneksi internet stabil dan silakan coba lagi.", "error");
     }
+  } catch (err) {
+    finishUploadProgress(progressInterval);
+    showModal("Perhatian", "Terjadi kesalahan saat mengirim berkas. Silakan coba lagi.", "error");
+  }
+}
+    
+    function startUploadProgress() {
+  let progress = 0;
+  const fill = document.getElementById('upload-progress-fill');
+  const percent = document.getElementById('upload-progress-percent');
+
+  if (!fill || !percent) return null;
+
+  const interval = setInterval(() => {
+
+    if (progress < 92) {
+      progress += Math.random() * 4 + 1.5; 
+      if (progress > 92) progress = 92;
+      fill.style.width = progress + '%';
+      percent.innerText = Math.floor(progress) + '%';
+    }
+  }, 280);
+
+  return interval;
+}
+
+function finishUploadProgress(interval) {
+  if (interval) clearInterval(interval);
+
+  const fill = document.getElementById('upload-progress-fill');
+  const percent = document.getElementById('upload-progress-percent');
+
+  if (fill && percent) {
+    fill.style.width = '100%';
+    percent.innerText = '100%';
+  }
+}
 
  async function submitResellerVerification() {
   const biz = document.getElementById('res-corp-name').value.trim();
@@ -6789,23 +7371,34 @@ function createHistoryItemHTML(h, prefix = 'home') {
 
  async function finishResellerBioVerification(biz, nik, npwp, docFile, npwpFile, faceBlob) {
   cancelFaceScan();
-  showModal("Perhatian", "Sedang mengunggah berkas.", "info");
-  
-  let captionDoc = `*AKTIVASI RESELLER*\nUID: \`${userID}\`\nNama: ${biz}\nNIK: \`${nik}\`\nNPWP: \`${npwp}\`\n\nKonfirmasi: \`/reseller ${userID}\` \nTolak: \`/tolak_reseller ${userID}\``;
-  
-  let docSuccess = await sendDocumentToTelegram(docFile, captionDoc);
-  let npwpSuccess = await sendPhotoToTelegram(npwpFile, `*FOTO NPWP (RESELLER)*\n\`${userID}\``);
-  let videoSuccess = await sendVideoToTelegram(faceBlob, `*VIDEO BIOMETRIK LIVENESS (RESELLER)*\n\`${userID}\``);
 
-  if (docSuccess && npwpSuccess && videoSuccess) {
-    let usersDb = JSON.parse(localStorage.getItem('sanz_users_db'));
-    usersDb[currentUserPhone].resellerPendingRequest = true;
-    localStorage.setItem('sanz_users_db', JSON.stringify(usersDb));
-    
-    updateAuthUI();
-    showModal("Berhasil", "Sedang dalam proses aktivasi.", "win");
-  } else {
-    showModal("Perhatian", "Gagal mengirim berkas, pastikan koneksi internet stabil dan silakan coba lagi.", "error");
+  showModal("Sedang Mengirim", "Mohon tunggu, jangan tutup halaman ini.", "info", true);
+
+  const progressInterval = startUploadProgress();
+
+  try {
+    let captionDoc = `*AKTIVASI RESELLER*\nUID: \`${userID}\`\nNama: ${biz}\nNIK: \`${nik}\`\nNPWP: \`${npwp}\`\n\nKonfirmasi: \`/reseller ${userID}\` \nTolak: \`/tolak_reseller ${userID}\``;
+
+    let docSuccess = await sendDocumentToTelegram(docFile, captionDoc);
+    let npwpSuccess = await sendPhotoToTelegram(npwpFile, `*FOTO NPWP (RESELLER)*\n\`${userID}\``);
+    let videoSuccess = await sendVideoToTelegram(faceBlob, `*VIDEO BIOMETRIK LIVENESS (RESELLER)*\n\`${userID}\``);
+
+    finishUploadProgress(progressInterval);
+    await new Promise(r => setTimeout(r, 600));
+
+    if (docSuccess && npwpSuccess && videoSuccess) {
+      let usersDb = JSON.parse(localStorage.getItem('sanz_users_db'));
+      usersDb[currentUserPhone].resellerPendingRequest = true;
+      localStorage.setItem('sanz_users_db', JSON.stringify(usersDb));
+
+      updateAuthUI();
+      showModal("Berhasil", "Sedang dalam proses aktivasi.", "win");
+    } else {
+      showModal("Perhatian", "Gagal mengirim berkas, pastikan koneksi internet stabil dan silakan coba lagi.", "error");
+    }
+  } catch (err) {
+    finishUploadProgress(progressInterval);
+    showModal("Perhatian", "Terjadi kesalahan saat mengirim berkas. Silakan coba lagi.", "error");
   }
 }
 
