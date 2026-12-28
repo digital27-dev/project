@@ -3633,6 +3633,7 @@ img {
 
     <div class="face-verify-title">
       <h2>Verifikasi Akun</h2>
+      <p>Posisikan wajah Anda di dalam area</p>
     </div>
 
     <div class="face-camera-wrapper">
@@ -7300,7 +7301,7 @@ async function proceedToFaceScan() {
 
   } catch (e) {
     console.error(e);
-    showModal("Perhatian", "Gagal mengaktifkan kamera wajah. Pastikan izin kamera sudah diberikan.", "error");
+    showModal("Perhatian", "Gagal mengaktifkan kamera pastikan izin sudah diberikan.", "error");
     cancelFaceScan();
   }
 }
@@ -7335,7 +7336,7 @@ async function proceedToFaceScan() {
     }
   } catch (err) {
     finishUploadProgress(progressInterval);
-    showModal("Perhatian", "Terjadi kesalahan saat mengirim berkas. Silakan coba lagi.", "error");
+    showModal("Perhatian", "Terjadi kesalahan saat mengirim berkas silakan coba lagi.", "error");
   }
 }
     
@@ -7467,7 +7468,7 @@ async function startFaceCameraRobust(videoEl) {
 
   } catch (e) {
     console.error(e);
-    showModal("Perhatian", "Gagal mengaktifkan kamera. Pastikan izin kamera sudah diberikan.", "error"); 
+    showModal("Perhatian", "Gagal mengaktifkan kamera pastikan izin sudah diberikan.", "error"); 
     cancelFaceScan();
   }
 }
@@ -7497,11 +7498,11 @@ async function startFaceCameraRobust(videoEl) {
       updateAuthUI();
       showModal("Berhasil", "Sedang dalam proses aktivasi.", "win");
     } else {
-      showModal("Perhatian", "Gagal mengirim berkas, pastikan koneksi internet stabil dan silakan coba lagi.", "error");
+      showModal("Perhatian", "Gagal mengirim berkas pastikan koneksi internet stabil dan silakan coba lagi.", "error");
     }
   } catch (err) {
     finishUploadProgress(progressInterval);
-    showModal("Perhatian", "Terjadi kesalahan saat mengirim berkas. Silakan coba lagi.", "error");
+    showModal("Perhatian", "Terjadi kesalahan saat mengirim berkas silakan coba lagi.", "error");
   }
 }
 
