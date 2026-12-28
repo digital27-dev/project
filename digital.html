@@ -7284,23 +7284,24 @@ async function proceedToFaceScan() {
   closeTargetModal('verif-ktp-modal');
   openTargetModal('verif-face-modal');
 
+  await new Promise(r => setTimeout(r, 350));
+
   try {
     await loadFaceModels();
 
-    webcamStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-    let videoEl = document.getElementById('webcam-video');
-    videoEl.srcObject = webcamStream;
+    const videoEl = document.getElementById('webcam-video');
+    
+    await startFaceCameraRobust(videoEl);
 
-    videoEl.onloadedmetadata = () => {
-      videoEl.play().catch(e => console.error("Autoplay dicegah browser:", e));
-      
+    setTimeout(() => {
       startSmartFaceDetection(videoEl, async (faceBlob) => {
-  
         finishBioVerification(n, nik, ktpPhotoBlob, faceBlob);
       });
-    };
+    }, 600);
+
   } catch (e) {
-    showModal("Perhatian", "Gagal mengaktifkan kamera wajah.", "error");
+    console.error(e);
+    showModal("Perhatian", "Gagal mengaktifkan kamera wajah. Pastikan izin kamera sudah diberikan.", "error");
     cancelFaceScan();
   }
 }
@@ -7371,6 +7372,68 @@ function finishUploadProgress(interval) {
   }
 }
 
+async function startFaceCameraRobust(videoEl) {
+  if (webcamStream) {
+    webcamStream.getTracks().forEach(t => t.stop());
+    webcamStream = null;
+  }
+  videoEl.srcObject = null;
+  videoEl.load();
+
+  videoEl.setAttribute('autoplay', '');
+  videoEl.setAttribute('playsinline', '');
+  videoEl.setAttribute('webkit-playsinline', '');
+  videoEl.muted = true;
+  videoEl.playsInline = true;
+
+  const constraints = {
+    video: {
+      facingMode: 'user',          
+      width: { ideal: 640 },
+      height: { ideal: 480 }
+    },
+    audio: false
+  };
+
+  try {
+    webcamStream = await navigator.mediaDevices.getUserMedia(constraints);
+  } catch (e) {
+  
+    webcamStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+  }
+
+  videoEl.srcObject = webcamStream;
+
+  const tryPlay = () => {
+    return videoEl.play().catch(err => {
+      console.warn('Play gagal, coba lagi...', err);
+      return new Promise(resolve => setTimeout(() => {
+        videoEl.play().then(resolve).catch(resolve);
+      }, 250));
+    });
+  };
+
+  await new Promise((resolve) => {
+    if (videoEl.readyState >= 1) {
+      resolve();
+    } else {
+      videoEl.onloadedmetadata = () => resolve();
+    
+      setTimeout(resolve, 1500);
+    }
+  });
+
+  await tryPlay();
+  
+  setTimeout(() => {
+    if (videoEl.paused) {
+      videoEl.play().catch(() => {});
+    }
+  }, 400);
+
+  return webcamStream;
+}
+
  async function submitResellerVerification() {
   const biz = document.getElementById('res-corp-name').value.trim();
   const nik = document.getElementById('res-nik-input').value.trim();
@@ -7378,28 +7441,34 @@ function finishUploadProgress(interval) {
   const docInput = document.getElementById('res-doc'); 
   const npwpDocInput = document.getElementById('res-npwp-doc'); 
   
-  if (!biz || !nik || !npwp || docInput.files.length === 0 || npwpDocInput.files.length === 0) return showModal("Perhatian", "Lengkapi identitas perizinan dokumen usaha dan foto NPWP terlebih dahulu.", "error");
-  if (nik.length !== 16) return showModal("Perhatian", "NIK harus berjumlah 16 digit.", "error");
+  if (!biz || !nik || !npwp || docInput.files.length === 0 || npwpDocInput.files.length === 0) {
+    return showModal("Perhatian", "Lengkapi identitas perizinan dokumen usaha dan foto NPWP terlebih dahulu.", "error");
+  }
+  if (nik.length !== 16) {
+    return showModal("Perhatian", "NIK harus berjumlah 16 digit.", "error");
+  }
 
   closeTargetModal('reseller-verif-modal'); 
   openTargetModal('verif-face-modal');
-  
+
+  await new Promise(r => setTimeout(r, 350));
+
   try {
     await loadFaceModels();
 
-    webcamStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-    let videoEl = document.getElementById('webcam-video');
-    videoEl.srcObject = webcamStream;
- 
-    videoEl.onloadedmetadata = () => {
-      videoEl.play().catch(e => console.error("Autoplay dicegah browser:", e));
-      
+    const videoEl = document.getElementById('webcam-video');
+
+    await startFaceCameraRobust(videoEl);
+
+    setTimeout(() => {
       startSmartFaceDetection(videoEl, async (faceBlob) => {
         finishResellerBioVerification(biz, nik, npwp, docInput.files[0], npwpDocInput.files[0], faceBlob); 
       });
-    };
+    }, 600);
+
   } catch (e) {
-    showModal("Perhatian", "Gagal mengaktifkan kamera.", "error"); 
+    console.error(e);
+    showModal("Perhatian", "Gagal mengaktifkan kamera. Pastikan izin kamera sudah diberikan.", "error"); 
     cancelFaceScan();
   }
 }
