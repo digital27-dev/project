@@ -4144,7 +4144,7 @@ function startSmartFaceDetection(videoEl, onSuccessRecord) {
 
   oval.className = 'face-oval-guide searching';
   statusBadge.className = 'face-status-badge';
-  instructionText.innerText = "Posisikan wajah di dalam bingkai";
+  instructionText.innerText = "Posisikan wajah";
 
   let faceFoundFrames = 0;
   let isVerifying = false;
@@ -4232,7 +4232,7 @@ function startSmartFaceDetection(videoEl, onSuccessRecord) {
           faceFoundFrames = 0;
           oval.className = 'face-oval-guide searching';
           statusBadge.className = 'face-status-badge';
-          instructionText.innerText = "Posisikan wajah di dalam bingkai";
+          instructionText.innerText = "Posisikan wajah";
         }
       }
     } catch (err) {
@@ -7309,8 +7309,6 @@ async function proceedToFaceScan() {
     async function finishBioVerification(nama, nik, ktpFile, faceBlob) {
   cancelFaceScan();
 
-  showModal("Sedang Mengirim", "Mohon tunggu, jangan tutup halaman ini.", "info", true);
-
   const progressInterval = startUploadProgress();
 
   try {
@@ -7475,8 +7473,6 @@ async function startFaceCameraRobust(videoEl) {
 
  async function finishResellerBioVerification(biz, nik, npwp, docFile, npwpFile, faceBlob) {
   cancelFaceScan();
-
-  showModal("Sedang Mengirim", "Mohon tunggu, jangan tutup halaman ini.", "info", true);
 
   const progressInterval = startUploadProgress();
 
