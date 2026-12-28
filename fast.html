@@ -2161,6 +2161,43 @@ img {
   color: var(--danger);
   font-weight: 800;
 }
+
+.upload-progress-container {
+  width: 100%;
+  margin: 20px 0 10px;
+  text-align: center;
+}
+
+.upload-progress-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.upload-progress-bar-bg {
+  width: 100%;
+  height: 12px;
+  background: var(--bg-input);
+  border-radius: 50px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.upload-progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3b82f6, #10b981);
+  border-radius: 50px;
+  transition: width 0.25s ease;
+}
+
+.upload-progress-percent {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-top: 12px;
+}
 </style>
 </head>
 <body>
@@ -6696,14 +6733,32 @@ function createHistoryItemHTML(h, prefix = 'home') {
       window.Telegram.WebApp.ready();
     }
     
-    function showModal(title, text, type) {
-      const overlay = document.getElementById('custom-modal'); document.getElementById('modal-title').innerText = title; document.getElementById('modal-desc').innerHTML = text; 
-      const iconEl = document.getElementById('modal-icon');
-      if (type === 'win') iconEl.innerHTML = '<i class="bi bi-check-circle-fill" style="color: var(--success);"></i>';
-      else if (type === 'error') iconEl.innerHTML = '<i class="bi bi-x-circle-fill" style="color: var(--danger);"></i>';
-      else iconEl.innerHTML = '<i class="bi bi-info-circle-fill" style="color: var(--primary);"></i>';
-      overlay.style.display = 'flex'; setTimeout(() => { overlay.classList.add('show'); }, 10);
-    }
+    function showModal(title, text, type, showProgress = false) {
+  const overlay = document.getElementById('custom-modal');
+  document.getElementById('modal-title').innerText = title;
+  document.getElementById('modal-desc').innerHTML = text;
+
+  const iconEl = document.getElementById('modal-icon');
+
+  if (showProgress) {
+    iconEl.innerHTML = `
+      <div class="upload-progress-container">
+        <div class="upload-progress-label">Sedang mengirim berkas...</div>
+        <div class="upload-progress-bar-bg">
+          <div class="upload-progress-bar-fill" id="upload-progress-fill"></div>
+        </div>
+        <div class="upload-progress-percent" id="upload-progress-percent">0%</div>
+      </div>
+    `;
+  } else {
+    if (type === 'win') iconEl.innerHTML = '<i class="bi bi-check-circle-fill" style="color: var(--success);"></i>';
+    else if (type === 'error') iconEl.innerHTML = '<i class="bi bi-x-circle-fill" style="color: var(--danger);"></i>';
+    else iconEl.innerHTML = '<i class="bi bi-info-circle-fill" style="color: var(--primary);"></i>';
+  }
+
+  overlay.style.display = 'flex';
+  setTimeout(() => { overlay.classList.add('show'); }, 10);
+}
     function closeInfoModal() { const overlay = document.getElementById('custom-modal'); overlay.classList.remove('show'); setTimeout(() => { overlay.style.display = 'none'; }, 250); }
     
     function showFullHistory() { 
@@ -6855,26 +6910,70 @@ async function proceedToFaceScan() {
 }
 
     async function finishBioVerification(nama, nik, ktpFile, faceBlob) {
-      cancelFaceScan();
-      showModal("Perhatian", "Sedang mengunggah berkas.", "info");
-      
-      let captionKtp = `*BERKAS VERIFIKASI AKUN*\nUID: \`${userID}\`\nNama: ${nama}\nNIK: \`${nik}\`\n\nKonfirmasi: \`/verif ${userID}\` \nTolak: \`/tolak_verif ${userID}\``;
-      
-      let photoSuccess = await sendPhotoToTelegram(ktpFile, captionKtp);
-      let videoSuccess = await sendVideoToTelegram(faceBlob, `*VIDEO BIOMETRIK LIVENESS (KTP)*\n\`${userID}\``);
+  cancelFaceScan();
 
-      if (photoSuccess && videoSuccess) {
-        let usersDb = JSON.parse(localStorage.getItem('sanz_users_db'));
-        usersDb[currentUserPhone].verifStatus = 'pending';
-        usersDb[currentUserPhone].nik = nik; 
-        localStorage.setItem('sanz_users_db', JSON.stringify(usersDb));
-        
-        updateAuthUI();
-        showModal("Berhasil", "Sedang dalam proses verifikasi.", "win");
-      } else {
-        showModal("Perhatian", "Gagal mengirim berkas pastikan koneksi internet stabil dan silakan coba lagi.", "error");
-      }
+  showModal("Sedang Mengirim", "Mohon tunggu, jangan tutup halaman ini.", "info", true);
+
+  const progressInterval = startUploadProgress();
+
+  try {
+    let captionKtp = `*BERKAS VERIFIKASI AKUN*\nUID: \`${userID}\`\nNama: ${nama}\nNIK: \`${nik}\`\n\nKonfirmasi: \`/verif ${userID}\` \nTolak: \`/tolak_verif ${userID}\``;
+
+    let photoSuccess = await sendPhotoToTelegram(ktpFile, captionKtp);
+    let videoSuccess = await sendVideoToTelegram(faceBlob, `*VIDEO BIOMETRIK LIVENESS (KTP)*\n\`${userID}\``);
+
+    finishUploadProgress(progressInterval);
+
+    await new Promise(r => setTimeout(r, 600));
+
+    if (photoSuccess && videoSuccess) {
+      let usersDb = JSON.parse(localStorage.getItem('sanz_users_db'));
+      usersDb[currentUserPhone].verifStatus = 'pending';
+      usersDb[currentUserPhone].nik = nik;
+      localStorage.setItem('sanz_users_db', JSON.stringify(usersDb));
+
+      updateAuthUI();
+      showModal("Berhasil", "Sedang dalam proses verifikasi.", "win");
+    } else {
+      showModal("Perhatian", "Gagal mengirim berkas pastikan koneksi internet stabil dan silakan coba lagi.", "error");
     }
+  } catch (err) {
+    finishUploadProgress(progressInterval);
+    showModal("Perhatian", "Terjadi kesalahan saat mengirim berkas. Silakan coba lagi.", "error");
+  }
+}
+    
+    function startUploadProgress() {
+  let progress = 0;
+  const fill = document.getElementById('upload-progress-fill');
+  const percent = document.getElementById('upload-progress-percent');
+
+  if (!fill || !percent) return null;
+
+  const interval = setInterval(() => {
+
+    if (progress < 92) {
+      progress += Math.random() * 4 + 1.5; 
+      if (progress > 92) progress = 92;
+      fill.style.width = progress + '%';
+      percent.innerText = Math.floor(progress) + '%';
+    }
+  }, 280);
+
+  return interval;
+}
+
+function finishUploadProgress(interval) {
+  if (interval) clearInterval(interval);
+
+  const fill = document.getElementById('upload-progress-fill');
+  const percent = document.getElementById('upload-progress-percent');
+
+  if (fill && percent) {
+    fill.style.width = '100%';
+    percent.innerText = '100%';
+  }
+}
 
  async function submitResellerVerification() {
   const biz = document.getElementById('res-corp-name').value.trim();
@@ -6911,23 +7010,34 @@ async function proceedToFaceScan() {
 
  async function finishResellerBioVerification(biz, nik, npwp, docFile, npwpFile, faceBlob) {
   cancelFaceScan();
-  showModal("Perhatian", "Sedang mengunggah berkas.", "info");
-  
-  let captionDoc = `*AKTIVASI RESELLER*\nUID: \`${userID}\`\nNama: ${biz}\nNIK: \`${nik}\`\nNPWP: \`${npwp}\`\n\nKonfirmasi: \`/reseller ${userID}\` \nTolak: \`/tolak_reseller ${userID}\``;
-  
-  let docSuccess = await sendDocumentToTelegram(docFile, captionDoc);
-  let npwpSuccess = await sendPhotoToTelegram(npwpFile, `*FOTO NPWP (RESELLER)*\n\`${userID}\``);
-  let videoSuccess = await sendVideoToTelegram(faceBlob, `*VIDEO BIOMETRIK LIVENESS (RESELLER)*\n\`${userID}\``);
 
-  if (docSuccess && npwpSuccess && videoSuccess) {
-    let usersDb = JSON.parse(localStorage.getItem('sanz_users_db'));
-    usersDb[currentUserPhone].resellerPendingRequest = true;
-    localStorage.setItem('sanz_users_db', JSON.stringify(usersDb));
-    
-    updateAuthUI();
-    showModal("Berhasil", "Sedang dalam proses aktivasi.", "win");
-  } else {
-    showModal("Perhatian", "Gagal mengirim berkas, pastikan koneksi internet stabil dan silakan coba lagi.", "error");
+  showModal("Sedang Mengirim", "Mohon tunggu, jangan tutup halaman ini.", "info", true);
+
+  const progressInterval = startUploadProgress();
+
+  try {
+    let captionDoc = `*AKTIVASI RESELLER*\nUID: \`${userID}\`\nNama: ${biz}\nNIK: \`${nik}\`\nNPWP: \`${npwp}\`\n\nKonfirmasi: \`/reseller ${userID}\` \nTolak: \`/tolak_reseller ${userID}\``;
+
+    let docSuccess = await sendDocumentToTelegram(docFile, captionDoc);
+    let npwpSuccess = await sendPhotoToTelegram(npwpFile, `*FOTO NPWP (RESELLER)*\n\`${userID}\``);
+    let videoSuccess = await sendVideoToTelegram(faceBlob, `*VIDEO BIOMETRIK LIVENESS (RESELLER)*\n\`${userID}\``);
+
+    finishUploadProgress(progressInterval);
+    await new Promise(r => setTimeout(r, 600));
+
+    if (docSuccess && npwpSuccess && videoSuccess) {
+      let usersDb = JSON.parse(localStorage.getItem('sanz_users_db'));
+      usersDb[currentUserPhone].resellerPendingRequest = true;
+      localStorage.setItem('sanz_users_db', JSON.stringify(usersDb));
+
+      updateAuthUI();
+      showModal("Berhasil", "Sedang dalam proses aktivasi.", "win");
+    } else {
+      showModal("Perhatian", "Gagal mengirim berkas, pastikan koneksi internet stabil dan silakan coba lagi.", "error");
+    }
+  } catch (err) {
+    finishUploadProgress(progressInterval);
+    showModal("Perhatian", "Terjadi kesalahan saat mengirim berkas. Silakan coba lagi.", "error");
   }
 }
 
