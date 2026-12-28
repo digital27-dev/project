@@ -7168,8 +7168,19 @@ async function startKtpCamera() {
     
     ktpStream = await navigator.mediaDevices.getUserMedia(constraints);
     const video = document.getElementById('ktp-video');
+    
     video.srcObject = ktpStream;
     
+    video.onloadedmetadata = () => {
+      video.play().catch(err => {
+        console.error("Gagal play video KTP:", err);
+
+        setTimeout(() => video.play().catch(() => {}), 300);
+      });
+    };
+    
+    video.play().catch(() => {});
+
     document.getElementById('btn-start-ktp-cam').style.display = 'none';
     document.getElementById('btn-capture-ktp').style.display = 'block';
     document.getElementById('btn-retake-ktp').style.display = 'none';
@@ -7179,7 +7190,31 @@ async function startKtpCamera() {
     
   } catch (err) {
     console.error(err);
-    showModal("Perhatian", "Gagal mengakses kamera pastikan izin kamera diizinkan dari perangkat.", "error");
+    
+    try {
+      ktpStream = await navigator.mediaDevices.getUserMedia({ 
+        video: true, 
+        audio: false 
+      });
+      const video = document.getElementById('ktp-video');
+      video.srcObject = ktpStream;
+      
+      video.onloadedmetadata = () => {
+        video.play().catch(() => {});
+      };
+      video.play().catch(() => {});
+
+      document.getElementById('btn-start-ktp-cam').style.display = 'none';
+      document.getElementById('btn-capture-ktp').style.display = 'block';
+      document.getElementById('btn-retake-ktp').style.display = 'none';
+      document.getElementById('ktp-preview').style.display = 'none';
+      document.getElementById('ktp-video').style.display = 'block';
+      document.getElementById('ktp-guide').style.display = 'flex';
+      
+    } catch (err2) {
+      console.error(err2);
+      showModal("Perhatian", "Gagal mengakses kamera pastikan izin kamera diizinkan dan coba lagi.", "error");
+    }
   }
 }
 
