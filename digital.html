@@ -3683,9 +3683,9 @@ body.liquid-glass .btn-spin-now {
     </div>
     <div class="modal-body" style="padding-bottom: 30px;">
       <div style="background: linear-gradient(135deg, #1e3a8a, #3b82f6); border-radius: 16px; padding: 18px; margin-bottom: 18px; color: #fff;">
-        <div style="font-size:12px; opacity:0.9; margin-bottom:4px;">Total Deposito Aktif</div>
+        <div style="font-size:12px; opacity:0.9; margin-bottom:4px;">Total Deposito</div>
         <div id="deposito-total-display" style="font-size:24px; font-weight:800;">Rp 0</div>
-        <div style="font-size:11px; margin-top:6px; opacity:0.85;">Bunga Pending: <span id="deposito-pending-display">Rp 0</span></div>
+        <div style="font-size:11px; margin-top:6px; opacity:0.85;">Bunga: <span id="deposito-pending-display">Rp 0</span></div>
       </div>
 
       <button class="btn-modal" style="margin-bottom:18px;" onclick="openNewDepositoForm()">
@@ -3695,7 +3695,7 @@ body.liquid-glass .btn-spin-now {
       <div class="section-title" style="margin-bottom:12px;">Deposito Aktif</div>
       <div id="deposito-list-container">
         <div style="text-align:center; padding:30px 10px; color:var(--text-muted); font-size:13px;">
-          Belum ada deposito aktif
+          Belum ada deposito
         </div>
       </div>
     </div>
@@ -5331,7 +5331,7 @@ function renderDepositoList() {
   let pending = 0;
 
   if (list.length === 0) {
-    container.innerHTML = `<div style="text-align:center; padding:30px 10px; color:var(--text-muted); font-size:13px;">Belum ada deposito aktif</div>`;
+    container.innerHTML = `<div style="text-align:center; padding:30px 10px; color:var(--text-muted); font-size:13px;">Belum ada deposito</div>`;
     document.getElementById('deposito-total-display').innerText = formatIDR(0);
     document.getElementById('deposito-pending-display').innerText = formatIDR(0);
     return;
