@@ -841,7 +841,7 @@ img {
 
 .hist-info { 
   flex: 1; 
-  margin-left: 15px; 
+  margin-left: 1px; 
 }
 
 .hist-info h4 { 
@@ -1271,7 +1271,6 @@ img {
   100% { transform: rotate(360deg); } 
 }
 
-/* ===== Payment Gateway Loading (QRIS) ===== */
 .pg-loading-card {
   display: flex;
   flex-direction: column;
@@ -2632,6 +2631,498 @@ img {
   border-color: rgba(239,68,68,0.3);
   color: #ef4444;
 }
+
+.spin-modal-content {
+  background: var(--bg-container);
+  width: 94%;
+  max-width: 400px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+.spin-header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  padding: 20px 20px 18px;
+  text-align: center;
+  position: relative;
+}
+.spin-header h3 {
+  color: var(--text-main);
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.spin-header h3 i {
+  font-size: 20px;
+  color: #fbbf24;
+}
+.spin-header p {
+  color: var(--text-main);
+  font-size: 12px;
+  margin-top: 6px;
+  font-weight: 500;
+}
+.spin-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.spin-close-btn:active {
+  background: transparent;
+}
+.spin-body {
+  padding: 18px 16px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.spin-wheel-wrapper {
+  position: relative;
+  width: 290px;
+  height: 290px;
+  margin: 8px auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spin-pointer {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 22px solid #ef4444;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+  pointer-events: none;
+}
+.spin-pointer::before {
+  content: '';
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: #000;
+  border-radius: 50%;
+  border: 3px solid #ef4444;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.spin-pointer::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 8px solid #b91c1c;
+}
+.spin-wheel {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 7px solid #0f172a;
+  box-shadow:
+    0 0 0 5px #3b82f6,
+    0 0 0 8px rgba(59,130,246,0.25),
+    0 12px 32px rgba(0,0,0,0.4);
+  transition: transform 4.8s cubic-bezier(0.12, 0.8, 0.2, 1);
+  background: #1e293b;
+}
+
+.spin-label {
+  position: absolute;
+  top: 50%;
+  bottom: 25px;
+  left: 50%;
+  width: 46%;
+  transform-origin: 0 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.55);
+  line-height: 1.15;
+}
+.spin-label .spin-amt {
+  font-size: 13px;
+  font-weight: 800;
+  margin-right: 75px;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+.spin-label .spin-ico {
+  font-size: 14px;
+  display: none;
+  margin-bottom: 2px;
+  opacity: 0.95;
+}
+.spin-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border-radius: 50%;
+  border: 4px solid #3b82f6;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.spin-center i {
+  font-size: 24px;
+  color: #fbbf24;
+}
+.spin-ticket-info {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  width: 100%;
+  max-width: 290px;
+}
+.spin-ticket-info > i {
+  font-size: 26px;
+  color: #f59e0b;
+  background: rgba(245,158,11,0.12);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.spin-ticket-info div {
+  flex: 1;
+}
+.spin-ticket-info .label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.spin-ticket-info .value {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-top: 1px;
+}
+.btn-spin-now {
+  width: 100%;
+  max-width: 290px;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.btn-spin-now:active {
+  transform: scale(0.97);
+}
+.btn-spin-now:disabled {
+  background: var(--bg-input);
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.btn-claim-spin {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  margin-top: 8px;
+  display: inline-block;
+}
+.spin-result-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.78);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+  border-radius: 24px;
+  animation: fadeInPg 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+.spin-result-overlay.show {
+  display: flex;
+}
+.spin-result-box {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 28px 24px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  max-width: 280px;
+  width: 90%;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}
+.spin-result-box .prize-icon {
+  font-size: 52px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+.spin-result-box h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+.spin-result-box .prize-amount {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--success);
+  margin-bottom: 16px;
+}
+.spin-result-box .btn-modal {
+  margin-top: 0;
+}
+
+body.liquid-glass {
+  --bg-body: #0b0e14;
+  --bg-container: rgba(18, 22, 31, 0.4);
+  --bg-card: rgba(28, 33, 45, 0.42);
+  --bg-input: rgba(37, 43, 59, 0.45);
+  --border-color: rgba(255, 255, 255, 0.14);
+  --overlay: rgba(0, 0, 0, 0.5);
+}
+
+body.liquid-glass[data-theme="light"] {
+  --bg-body: #f1f5f9;
+  --bg-container: rgba(255, 255, 255, 0.5);
+  --bg-card: rgba(255, 255, 255, 0.52);
+  --bg-input: rgba(248, 250, 252, 0.55);
+  --border-color: rgba(0, 0, 0, 0.08);
+  --overlay: rgba(0, 0, 0, 0.3);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+}
+
+body.liquid-glass {
+  background: var(--bg-body) !important;
+}
+
+body.liquid-glass .app-container {
+  background: transparent !important;
+}
+
+body.liquid-glass .top-bar,
+body.liquid-glass .sidenav,
+body.liquid-glass .balance-card,
+body.liquid-glass .modal-content,
+body.liquid-glass .bottom-nav,
+body.liquid-glass .fs-item,
+body.liquid-glass .info-card-app,
+body.liquid-glass .history-item,
+body.liquid-glass .notif-popup-item,
+body.liquid-glass .payment-card,
+body.liquid-glass .ppob-item,
+body.liquid-glass .testimoni-card,
+body.liquid-glass .dwn-stat-card,
+body.liquid-glass .dwn-card,
+body.liquid-glass .spin-modal-content,
+body.liquid-glass .spin-header,
+body.liquid-glass .spin-ticket-info,
+body.liquid-glass .spin-result-box,
+body.liquid-glass .select-modal-content,
+body.liquid-glass .fake-er-item,
+body.liquid-glass .receipt-box,
+body.liquid-glass .toast-notif,
+body.liquid-glass .pin-lock-overlay,
+body.liquid-glass .help-modal-fullscreen,
+body.liquid-glass .history-modal-content {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+}
+
+body.liquid-glass .top-bar {
+  background: rgba(28, 33, 45, 0.5) !important;
+}
+
+body.liquid-glass[data-theme="light"] .top-bar {
+  background: rgba(255, 255, 255, 0.55) !important;
+}
+
+body.liquid-glass .search-box,
+body.liquid-glass .btn-action-secondary,
+body.liquid-glass .service-icon,
+body.liquid-glass .input-group input,
+body.liquid-glass .input-group select,
+body.liquid-glass .custom-select-trigger,
+body.liquid-glass .key-btn,
+body.liquid-glass .quick-nominal-btn,
+body.liquid-glass .cf-captcha-box {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+}
+
+body.liquid-glass[data-theme="light"] .search-box,
+body.liquid-glass[data-theme="light"] .btn-action-secondary,
+body.liquid-glass[data-theme="light"] .service-icon,
+body.liquid-glass[data-theme="light"] .input-group input,
+body.liquid-glass[data-theme="light"] .input-group select,
+body.liquid-glass[data-theme="light"] .custom-select-trigger,
+body.liquid-glass[data-theme="light"] .key-btn,
+body.liquid-glass[data-theme="light"] .quick-nominal-btn {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow: none !important;
+}
+
+body.liquid-glass .btn-action-primary,
+body.liquid-glass .btn-modal:not(.btn-modal-danger),
+body.liquid-glass .fs-add-btn,
+body.liquid-glass .btn-spin-now,
+body.liquid-glass .btn-claim-bonus,
+body.liquid-glass .btn-claim-spin {
+  background: var(--primary) !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body.liquid-glass .btn-modal-danger {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: var(--danger) !important;
+  border: 1px solid rgba(239, 68, 68, 0.3) !important;
+  box-shadow: none !important;
+}
+
+body.liquid-glass .nav-item.center-action .action-bg {
+  background: var(--primary) !important;
+  box-shadow: none !important;
+  border: 3px solid rgba(28, 33, 45, 0.75) !important;
+}
+
+body.liquid-glass[data-theme="light"] .nav-item.center-action .action-bg {
+  border: 3px solid rgba(255, 255, 255, 0.85) !important;
+}
+
+body.liquid-glass .bottom-blur-overlay {
+  background: linear-gradient(to top, rgba(11, 14, 20, 0.65) 20%, transparent) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+body.liquid-glass[data-theme="light"] .bottom-blur-overlay {
+  background: linear-gradient(to top, rgba(241, 245, 249, 0.7) 20%, transparent) !important;
+}
+
+body.liquid-glass .sidenav-overlay,
+body.liquid-glass .modal-overlay {
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+}
+
+body.liquid-glass .banner-slider,
+body.liquid-glass .banner-slides img {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none !important;
+}
+
+body.liquid-glass .fs-header-img {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.liquid-glass .interest-badge,
+body.liquid-glass .fs-badge,
+body.liquid-glass .fs-label-new {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: none !important;
+}
+
+body.liquid-glass .pin-dot.filled {
+  box-shadow: none !important;
+}
+
+body.liquid-glass .key-btn:active {
+  background: rgba(59, 130, 246, 0.55) !important;
+  box-shadow: none !important;
+}
+
+body.liquid-glass .btn-action,
+body.liquid-glass .btn-action-primary,
+body.liquid-glass .btn-action-secondary,
+body.liquid-glass .btn-modal,
+body.liquid-glass .fs-add-btn,
+body.liquid-glass .btn-spin-now {
+  box-shadow: none !important;
+}
+
+#menu-liquid-glass.active-glass {
+  color: var(--primary);
+  background: rgba(59, 130, 246, 0.12);
+}
+#menu-liquid-glass.active-glass i {
+  color: var(--primary);
+}
+
 </style>
 </head>
 <body>
@@ -2700,6 +3191,7 @@ img {
     <a onclick="toggleNav()"><i class="bi bi-house-door"></i> <span>Beranda</span></a>
     <a onclick="toggleNav(); openDepositModal();"><i class="bi bi-wallet2"></i> <span>Isi Saldo</span></a>
     <a onclick="toggleNav(); openWithdrawModal();"><i class="bi bi-send"></i> <span>Transfer Saldo</span></a>
+    <a onclick="toggleNav(); openDepositoModal();"><i class="bi bi-bank"></i> <span>Buka Deposito</span></a>
     <a onclick="toggleNav(); showFullHistory();"><i class="bi bi-clock-history"></i> <span>Riwayat Transaksi</span></a>
     <a onclick="openPublicHistory('ulasan');"><i class="bi bi-star"></i> <span>Ulasan Testimoni</span></a>
     <a id="menu-downline" style="display: none;" onclick="toggleNav(); openDownlineModal();"><i class="bi bi-people"></i> <span>Undang Teman</span></a>
@@ -2711,6 +3203,7 @@ img {
     <a id="menu-hapus-pin-login" style="display: none;" onclick="toggleNav(); openRemoveLoginPinModal();"><i class="bi bi-phone-vibrate"></i> <span>Hapus PIN Login</span></a>
 
     <a onclick="toggleNav(); openHelpModal();"><i class="bi bi-headset"></i> <span>Customer Support</span></a>
+    <a id="menu-liquid-glass" onclick="toggleNav(); toggleLiquidGlass();"><i class="bi bi-droplet-half"></i> <span>Tema Liquid Glass</span></a>
     <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 5px 0;">
 
     <div id="nav-auth-links">
@@ -2812,6 +3305,7 @@ img {
         <div class="service-icon"><i class="bi bi-heart-pulse"></i></div>
         <div class="service-name">BPJS</div>
       </div>
+
       <div class="service-item" onclick="openPPOBModal('Lainnya')">
         <div class="service-icon"><i class="bi bi-grid"></i></div>
         <div class="service-name">Lainnya</div>
@@ -3175,6 +3669,138 @@ img {
           <div class="service-name">Voucher Belanja</div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== DEPOSITO MODALS ===== -->
+<div id="deposito-modal" class="modal-overlay">
+  <div class="modal-content" style="max-height: 92vh;">
+    <div class="modal-header">
+      <h3>Deposito</h3>
+      <button class="btn-icon" onclick="closeTargetModal('deposito-modal')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body" style="padding-bottom: 30px;">
+      <div style="background: linear-gradient(135deg, #1e3a8a, #3b82f6); border-radius: 16px; padding: 18px; margin-bottom: 18px; color: #fff;">
+        <div style="font-size:12px; opacity:0.9; margin-bottom:4px;">Total Deposito Aktif</div>
+        <div id="deposito-total-display" style="font-size:24px; font-weight:800;">Rp 0</div>
+        <div style="font-size:11px; margin-top:6px; opacity:0.85;">Bunga Pending: <span id="deposito-pending-display">Rp 0</span></div>
+      </div>
+
+      <button class="btn-modal" style="margin-bottom:18px;" onclick="openNewDepositoForm()">
+        <i class="bi bi-plus-lg"></i> Buka Deposito 
+      </button>
+
+      <div class="section-title" style="margin-bottom:12px;">Deposito Aktif</div>
+      <div id="deposito-list-container">
+        <div style="text-align:center; padding:30px 10px; color:var(--text-muted); font-size:13px;">
+          Belum ada deposito aktif
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="new-deposito-modal" class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Deposito</h3>
+      <button class="btn-icon" onclick="closeTargetModal('new-deposito-modal')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="input-group">
+        <label>Nominal Deposito (min Rp 50.000)</label>
+        <div style="position: relative; display: flex; align-items: center;">
+          <span style="position: absolute; left: 16px; font-weight: 700; color: var(--text-main); font-size: 14px;">Rp</span>
+          <input type="number" id="deposito-amount" placeholder="Masukkan nominal" style="padding-left: 45px; width: 100%;">
+        </div>
+      </div>
+
+      <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; margin-bottom: 10px; display: block;">Nominal Cepat</label>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;">
+        <button class="quick-nominal-btn" onclick="document.getElementById('deposito-amount').value=100000">Rp 100.000</button>
+        <button class="quick-nominal-btn" onclick="document.getElementById('deposito-amount').value=250000">Rp 250.000</button>
+        <button class="quick-nominal-btn" onclick="document.getElementById('deposito-amount').value=500000">Rp 500.000</button>
+        <button class="quick-nominal-btn" onclick="document.getElementById('deposito-amount').value=1000000">Rp 1.000.000</button>
+        <button class="quick-nominal-btn" onclick="document.getElementById('deposito-amount').value=5000000">Rp 5.000.000</button>
+      </div>
+
+      <div class="input-group">
+        <label>Pilih Jangka Waktu</label>
+        <div style="display:flex; flex-direction:column; gap:10px;" id="deposito-tenor-options">
+          <div class="payment-card deposito-tenor-card" data-days="14" data-rate="0.075" onclick="selectDepositoTenor(this)">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-weight:700; font-size:14px;">14 Hari</div>
+                <div style="font-size:11px; color:var(--text-muted);">Bunga 7.5%</div>
+              </div>
+              <div style="font-weight:800; color:var(--success);">7.5%</div>
+            </div>
+          </div>
+          <div class="payment-card deposito-tenor-card" data-days="30" data-rate="0.085" onclick="selectDepositoTenor(this)">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-weight:700; font-size:14px;">30 Hari</div>
+                <div style="font-size:11px; color:var(--text-muted);">Bunga 8.5%</div>
+              </div>
+              <div style="font-weight:800; color:var(--success);">8.5%</div>
+            </div>
+          </div>
+          <div class="payment-card deposito-tenor-card" data-days="60" data-rate="0.095" onclick="selectDepositoTenor(this)">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-weight:700; font-size:14px;">60 Hari</div>
+                <div style="font-size:11px; color:var(--text-muted);">Bunga 9.5%</div>
+              </div>
+              <div style="font-weight:800; color:var(--success);">9.5%</div>
+            </div>
+          </div>
+          <div class="payment-card deposito-tenor-card" data-days="120" data-rate="0.125" onclick="selectDepositoTenor(this)">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-weight:700; font-size:14px;">120 Hari</div>
+                <div style="font-size:11px; color:var(--text-muted);">Bunga 12.5%</div>
+              </div>
+              <div style="font-weight:800; color:var(--success);">12.5%</div>
+            </div>
+          </div>
+        </div>
+        <input type="hidden" id="deposito-selected-days" value="">
+        <input type="hidden" id="deposito-selected-rate" value="">
+      </div>
+
+      <div class="input-group" style="margin-top:8px;">
+        <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+          <input type="checkbox" id="deposito-auto-renew" style="width:18px; height:18px; accent-color:var(--primary);">
+          <span style="font-size:13px; color:var(--text-main); font-weight:600;">Perpanjangan Otomatis</span>
+        </label>
+        <p style="font-size:11px; color:var(--text-muted); margin-top:6px; line-height:1.4;">[Informasi] Jika aktif deposito akan diperpanjang otomatis dengan tenor yang sama bunga akan dikirim ke saldo utama setiap kali jatuh tempo.</p>
+      </div>
+
+      <div id="deposito-preview" style="display:none; background:var(--bg-input); border-radius:14px; padding:14px; margin:15px 0;">
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+          <span style="color:var(--text-muted);">Estimasi Bunga</span>
+          <span id="preview-interest" style="font-weight:700; color:var(--success);">Rp 0</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px;">
+          <span style="color:var(--text-muted);">Total Saat Jatuh Tempo</span>
+          <span id="preview-total" style="font-weight:800;">Rp 0</span>
+        </div>
+      </div>
+
+      <button class="btn-modal" onclick="processOpenDeposito()">Buka Deposito</button>
+    </div>
+  </div>
+</div>
+
+<div id="deposito-detail-modal" class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Detail Deposito</h3>
+      <button class="btn-icon" onclick="closeTargetModal('deposito-detail-modal')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body" id="deposito-detail-body">
     </div>
   </div>
 </div>
@@ -3558,6 +4184,48 @@ img {
         </button>
       </div>
       <div id="downline-list-box">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- SPIN WHEEL MODAL -->
+<div id="spin-wheel-modal" class="modal-overlay" style="z-index: 100001;">
+  <div class="spin-modal-content">
+    <div class="spin-header">
+      <button class="spin-close-btn" onclick="closeSpinModal()"><i class="bi bi-x-lg"></i></button>
+      <h3>SPIN GRATIS</h3>
+      <p>Menangkan hadiah hingga <strong>Rp 1.000.000</strong></p>
+    </div>
+    <div class="spin-body">
+      <div class="spin-ticket-info">
+        <i class="bi bi-ticket-perforated-fill"></i>
+        <div>
+          <div class="label">Tiket Tersedia</div>
+          <div class="value" id="spin-ticket-count">0 Tiket</div>
+        </div>
+      </div>
+
+      <div class="spin-wheel-wrapper">
+        <div class="spin-pointer"></div>
+        <div class="spin-wheel" id="spin-wheel">
+          <!-- segments + labels generated by JS -->
+        </div>
+        <div class="spin-center"><i class="bi bi-gift-fill"></i></div>
+      </div>
+
+      <button class="btn-spin-now" id="btn-do-spin" onclick="startSpin()">
+        PUTAR SEKARANG
+      </button>
+    </div>
+
+    <div class="spin-result-overlay" id="spin-result-overlay">
+      <div class="spin-result-box">
+        <div class="prize-icon" id="spin-result-icon">🎉</div>
+        <h3 id="spin-result-title">Selamat!</h3>
+        <div class="prize-amount" id="spin-result-amount">Rp 0</div>
+        <button class="btn-modal" onclick="closeSpinResult()"><i class="bi bi-check2-circle"></i> Ambil Hadiah</button>
       </div>
     </div>
   </div>
@@ -4535,6 +5203,292 @@ function checkDailyInterest() {
 
 setInterval(checkDailyInterest, 60000);
 
+const DEPOSITO_RATES = {
+  14: 0.075,
+  30: 0.085,
+  60: 0.095,
+  120: 0.125
+};
+
+function getDepositoList() {
+  if (!currentUserPhone) return [];
+  try {
+    return JSON.parse(localStorage.getItem('sanz_deposito_' + currentUserPhone)) || [];
+  } catch(e) { return []; }
+}
+
+function saveDepositoList(list) {
+  if (!currentUserPhone) return;
+  localStorage.setItem('sanz_deposito_' + currentUserPhone, JSON.stringify(list));
+}
+
+function openDepositoModal() {
+  if (!requireLogin()) return;
+  if (isUserBlocked()) return;
+  checkDepositoMaturity();
+  renderDepositoList();
+  openTargetModal('deposito-modal');
+}
+
+function openNewDepositoForm() {
+  document.getElementById('deposito-amount').value = '';
+  document.getElementById('deposito-selected-days').value = '';
+  document.getElementById('deposito-selected-rate').value = '';
+  document.getElementById('deposito-auto-renew').checked = false;
+  document.getElementById('deposito-preview').style.display = 'none';
+  document.querySelectorAll('.deposito-tenor-card').forEach(c => c.classList.remove('active'));
+  closeTargetModal('deposito-modal');
+  openTargetModal('new-deposito-modal');
+}
+
+function selectDepositoTenor(el) {
+  document.querySelectorAll('.deposito-tenor-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const days = el.getAttribute('data-days');
+  const rate = el.getAttribute('data-rate');
+  document.getElementById('deposito-selected-days').value = days;
+  document.getElementById('deposito-selected-rate').value = rate;
+  updateDepositoPreview();
+}
+
+function updateDepositoPreview() {
+  const amt = parseFloat(document.getElementById('deposito-amount').value) || 0;
+  const rate = parseFloat(document.getElementById('deposito-selected-rate').value) || 0;
+  if (amt > 0 && rate > 0) {
+    const interest = Math.floor(amt * rate);
+    document.getElementById('preview-interest').innerText = formatIDR(interest);
+    document.getElementById('preview-total').innerText = formatIDR(amt + interest);
+    document.getElementById('deposito-preview').style.display = 'block';
+  } else {
+    document.getElementById('deposito-preview').style.display = 'none';
+  }
+}
+
+document.addEventListener('input', function(e) {
+  if (e.target && e.target.id === 'deposito-amount') updateDepositoPreview();
+});
+
+function processOpenDeposito() {
+  if (!requireLogin()) return;
+  const amount = parseFloat(document.getElementById('deposito-amount').value) || 0;
+  const days = parseInt(document.getElementById('deposito-selected-days').value) || 0;
+  const rate = parseFloat(document.getElementById('deposito-selected-rate').value) || 0;
+  const autoRenew = document.getElementById('deposito-auto-renew').checked;
+
+  if (amount < 50000) return showModal("Perhatian", "Minimal deposito Rp 50.000", "error");
+  if (!days || !rate) return showModal("Perhatian", "Pilih jangka waktu deposito terlebih dahulu.", "error");
+  if (userBalance < amount) return showModal("Perhatian", "Saldo tidak mencukupi.", "error");
+
+  userBalance -= amount;
+  saveDataLocally();
+  updateBalanceDisplay();
+
+  const now = Date.now();
+  const endDate = now + (days * 24 * 60 * 60 * 1000);
+  const interest = Math.floor(amount * rate);
+
+  const list = getDepositoList();
+  const item = {
+    id: now,
+    amount: amount,
+    rate: rate,
+    tenorDays: days,
+    startDate: now,
+    endDate: endDate,
+    autoRenew: autoRenew,
+    status: 'active',
+    interest: interest,
+    pendingInterest: interest
+  };
+  list.unshift(item);
+  saveDepositoList(list);
+
+  tradeHistory.unshift({
+    id: now,
+    type: 'Deposito',
+    amount: amount,
+    time: new Date().toLocaleTimeString('id-ID'),
+    status: 'Berhasil',
+    info: `Deposito ${days} Hari`
+  });
+  saveDataLocally();
+  renderHistory();
+
+  sendToTelegram(`*DEPOSITO BARU*\nUID: \`${userID}\`\nNominal: ${formatIDR(amount)}\nTenor: ${days} hari\nBunga: ${formatIDR(interest)}\nAuto Renew: ${autoRenew ? 'Ya' : 'Tidak'}`);
+
+  closeTargetModal('new-deposito-modal');
+  showModal("Berhasil", `Deposito ${formatIDR(amount)} untuk ${days} hari berhasil dibuka estimasi bunga ${formatIDR(interest)}.`, "win");
+  setTimeout(() => {
+    closeInfoModal();
+    openDepositoModal();
+  }, 1800);
+}
+
+function renderDepositoList() {
+  const list = getDepositoList().filter(d => d.status === 'active');
+  const container = document.getElementById('deposito-list-container');
+  let total = 0;
+  let pending = 0;
+
+  if (list.length === 0) {
+    container.innerHTML = `<div style="text-align:center; padding:30px 10px; color:var(--text-muted); font-size:13px;">Belum ada deposito aktif</div>`;
+    document.getElementById('deposito-total-display').innerText = formatIDR(0);
+    document.getElementById('deposito-pending-display').innerText = formatIDR(0);
+    return;
+  }
+
+  let html = '';
+  list.forEach(d => {
+    total += d.amount;
+    pending += (d.pendingInterest || d.interest || 0);
+    const end = new Date(d.endDate);
+    const endStr = end.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'});
+    const daysLeft = Math.max(0, Math.ceil((d.endDate - Date.now()) / (24*60*60*1000)));
+    const ratePct = (d.rate * 100).toFixed(1);
+
+    html += `
+      <div class="history-item" style="cursor:pointer; margin-bottom:10px;" onclick="showDepositoDetail(${d.id})">
+        <div style="width:42px; height:42px; border-radius:12px; background:rgba(59,130,246,0.1); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:18px; margin-right:14px; flex-shrink:0;">
+          <i class="bi bi-bank"></i>
+        </div>
+        <div class="hist-info">
+          <h4>${formatIDR(d.amount)}</h4>
+          <p>${endStr}</p>
+        </div>
+        <div class="hist-result">
+          <h4 style="color:var(--success);">+${formatIDR(d.interest)}</h4>
+          <p style="font-size:11px; color:var(--text-muted);">${d.autoRenew ? 'Auto Renew' : 'Tidak diperpanjang'}</p>
+        </div>
+      </div>`;
+  });
+
+  container.innerHTML = html;
+  document.getElementById('deposito-total-display').innerText = formatIDR(total);
+  document.getElementById('deposito-pending-display').innerText = formatIDR(pending);
+}
+
+function showDepositoDetail(id) {
+  const list = getDepositoList();
+  const d = list.find(x => x.id === id);
+  if (!d) return;
+
+  const start = new Date(d.startDate).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+  const end = new Date(d.endDate).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+  const daysLeft = Math.max(0, Math.ceil((d.endDate - Date.now()) / (24*60*60*1000)));
+  const ratePct = (d.rate * 100).toFixed(1);
+
+  const body = document.getElementById('deposito-detail-body');
+  body.innerHTML = `
+    <div class="receipt-box" style="text-align:left;">
+      <div class="receipt-header">DIGITAL</div>
+      <div class="receipt-row"><span>ID:</span><span>DEP-${d.id}</span></div>
+      <div class="receipt-row"><span>Pokok:</span><span>${formatIDR(d.amount)}</span></div>
+      <div class="receipt-row"><span>Tenor:</span><span>${d.tenorDays} Hari</span></div>
+      <div class="receipt-row"><span>Bunga:</span><span style="color:var(--success);">${ratePct}% (${formatIDR(d.interest)})</span></div>
+      <div class="receipt-row"><span>Mulai:</span><span>${start}</span></div>
+      <div class="receipt-row"><span>Jatuh Tempo:</span><span>${end}</span></div>
+      <div class="receipt-row"><span>Sisa Hari:</span><span>${daysLeft} hari</span></div>
+      <div class="receipt-row"><span>Perpanjangan:</span><span>${d.autoRenew ? 'Otomatis' : 'Tidak'}</span></div>
+      <div class="receipt-row"><span>Status:</span><span style="color:var(--success); font-weight:bold;">Aktif</span></div>
+    </div>
+    <p style="font-size:12px; color:var(--text-muted); margin:15px 0 10px; line-height:1.4;">
+      [Informasi] Jika ditarik sebelum jatuh tempo bunga tidak akan didapatkan hanya pokok yang dikembalikan ke saldo utama.
+    </p>
+    <button class="btn-modal btn-modal-danger" onclick="earlyWithdrawDeposito(${d.id})">Tarik Sekarang</button>
+  `;
+  openTargetModal('deposito-detail-modal');
+}
+
+function earlyWithdrawDeposito(id) {
+  let list = getDepositoList();
+  const idx = list.findIndex(x => x.id === id);
+  if (idx === -1) return;
+  const d = list[idx];
+
+  userBalance += d.amount;
+  list[idx].status = 'withdrawn';
+  list[idx].pendingInterest = 0;
+  saveDepositoList(list);
+  saveDataLocally();
+  updateBalanceDisplay();
+
+  tradeHistory.unshift({
+    id: Date.now(),
+    type: 'Penarikan',
+    amount: d.amount,
+    time: new Date().toLocaleTimeString('id-ID'),
+    status: 'Berhasil',
+    info: 'Deposito'
+  });
+  saveDataLocally();
+  renderHistory();
+
+  sendToTelegram(`*PENARIKAN DEPOSITO*\nUID: \`${userID}\`\nPokok: ${formatIDR(d.amount)}`);
+
+  closeTargetModal('deposito-detail-modal');
+  showModal("Berhasil", `Pokok deposito ${formatIDR(d.amount)} telah dikembalikan ke saldo.`, "win");
+  renderDepositoList();
+}
+
+function checkDepositoMaturity() {
+  if (!currentUserPhone) return;
+  let list = getDepositoList();
+  let changed = false;
+  const now = Date.now();
+
+  list.forEach((d, i) => {
+    if (d.status !== 'active') return;
+    if (now >= d.endDate) {
+      changed = true;
+      const interest = d.interest || Math.floor(d.amount * d.rate);
+
+      if (d.autoRenew) {
+        userBalance += interest;
+        tradeHistory.unshift({
+          id: Date.now() + i,
+          type: 'Bonus',
+          amount: interest,
+          time: new Date().toLocaleTimeString('id-ID'),
+          status: 'Berhasil',
+          info: `Bunga Deposito ${d.tenorDays}H (Auto Renew)`
+        });
+        addNotifToUser(currentUserPhone, `Bunga deposito ${formatIDR(interest)} telah ditambahkan. Deposito diperpanjang otomatis.`, 'info');
+
+        d.startDate = now;
+        d.endDate = now + (d.tenorDays * 24 * 60 * 60 * 1000);
+        d.pendingInterest = interest;
+        sendToTelegram(`*DEPOSITO AUTO RENEW*\nUID: \`${userID}\`\nBunga dibayar: ${formatIDR(interest)}\nDiperpanjang ${d.tenorDays} hari`);
+      } else {
+        userBalance += d.amount + interest;
+        tradeHistory.unshift({
+          id: Date.now() + i,
+          type: 'Deposito',
+          amount: d.amount + interest,
+          time: new Date().toLocaleTimeString('id-ID'),
+          status: 'Berhasil',
+          info: `Jatuh Tempo Deposito + Bunga`
+        });
+        addNotifToUser(currentUserPhone, `Deposito ${formatIDR(d.amount)} + bunga ${formatIDR(interest)} telah dicairkan ke saldo utama.`, 'info');
+        d.status = 'matured';
+        d.pendingInterest = 0;
+        sendToTelegram(`*DEPOSITO JATUH TEMPO*\nUID: \`${userID}\`\nPokok+Bunga: ${formatIDR(d.amount + interest)}`);
+      }
+    }
+  });
+
+  if (changed) {
+    saveDepositoList(list);
+    saveDataLocally();
+    updateBalanceDisplay();
+    renderHistory();
+  }
+}
+
+setInterval(checkDepositoMaturity, 30000);
+
+const _origUpdateAuthUI = typeof updateAuthUI === 'function' ? updateAuthUI : null;
+
+
 function selectPaymentMethod(element, type) {
   if (type === 'offline') {
     showModal("Perhatian", "Metode pembayaran sedang offline.", "error");
@@ -5174,6 +6128,7 @@ function updateAuthUI() {
   }
   updateBalanceDisplay(); renderHistory(); checkMaintenance(); updateNotifBadge();
   checkDailyInterest();
+  checkDepositoMaturity();
   updateDynamicSections(); 
 }
 
@@ -5959,7 +6914,7 @@ function openDepositModal() {
     if (activeDep.qrUrl) {
       showQR(activeDep.qrUrl, activeDep, true);
     } else {
-      // Cek apakah sudah lewat 5 menit sejak deposit dibuat
+
       const elapsed = Date.now() - activeDep.id;
       if (elapsed >= 5 * 60 * 1000) {
         handleDepositWaitTimeout();
@@ -6356,7 +7311,7 @@ function addNotifToUser(targetPhone, msgText, msgType = 'info') {
 function updateNotifBadge() {
   if (!currentUserPhone) return;
   let notifs = JSON.parse(localStorage.getItem('sanz_notifs_' + currentUserPhone)) || [];
-  let unread = notifs.some(n => !n.read || (n.type==='bonus' && !n.claimed));
+  let unread = notifs.some(n => !n.read || ((n.type==='bonus' || n.type==='spin') && !n.claimed));
   document.getElementById('notif-badge-dot').style.display = unread ? 'block' : 'none';
 }
 
@@ -6381,6 +7336,12 @@ function openNotifModal() {
       if (n.type === 'bonus') {
         if (!n.claimed) {
           bonusBtnHtml = `<button class="btn-claim-bonus" onclick="claimNewUserBonus(${n.id}, this)">Klaim Sekarang</button>`;
+        }
+      }
+      if (n.type === 'spin') {
+        if (!n.claimed) {
+          bonusBtnHtml = `<button class="btn-claim-spin" onclick="openSpinModal(${n.id})">Klaim</button>`;
+        } else {
         }
       }
       
@@ -6440,6 +7401,192 @@ function claimNewUserBonus(notifId, btnEl) {
     }
   }
 }
+
+const SPIN_PRIZES = [
+  { label: '1.000.000',   value: 1000000, color: '#ef4444', weight: 1,  icon: 'bi-trophy-fill' },
+  { label: '100.000', value: 100000,  color: '#f59e0b', weight: 5,  icon: 'bi-star-fill' },
+  { label: '50.000',  value: 50000,   color: '#3b82f6', weight: 12, icon: 'bi-coin' },
+  { label: '25.000',  value: 25000,   color: '#10b981', weight: 18, icon: 'bi-cash' },
+  { label: '10.000',  value: 10000,   color: '#8b5cf6', weight: 42, icon: 'bi-gift' },
+  { label: '5.000',   value: 5000,    color: '#64748b', weight: 86, icon: 'bi-emoji-smile' }
+];
+
+let isSpinning = false;
+let currentSpinNotifId = null;
+
+function getSpinTickets() {
+  if (!currentUserPhone) return 0;
+  return parseInt(localStorage.getItem(`sanz_spin_tickets_${currentUserPhone}`)) || 0;
+}
+
+function setSpinTickets(n) {
+  if (!currentUserPhone) return;
+  localStorage.setItem(`sanz_spin_tickets_${currentUserPhone}`, Math.max(0, n).toString());
+}
+
+function addSpinTickets(count = 1, notifText = null) {
+  if (!currentUserPhone) return;
+  let current = getSpinTickets();
+  setSpinTickets(current + count);
+  
+  const msg = notifText || `Anda mendapatkan ${count} spin gratis putar sekarang untuk menangkan hadiah hingga Rp 1.000.000`;
+  addNotifToUser(currentUserPhone, msg, 'spin');
+  updateNotifBadge();
+}
+
+function buildSpinWheel() {
+  const wheel = document.getElementById('spin-wheel');
+  if (!wheel) return;
+  wheel.innerHTML = '';
+  const segCount = SPIN_PRIZES.length;
+  const angle = 360 / segCount;
+
+let gradientParts = [];
+SPIN_PRIZES.forEach((p, i) => {
+  const start = i * angle;
+  const end = (i + 1) * angle;
+  gradientParts.push(`${p.color} ${start}deg ${end}deg`);
+});
+wheel.style.background = `conic-gradient(from ${-90 - (angle / 2)}deg, ${gradientParts.join(', ')})`;
+
+SPIN_PRIZES.forEach((p, i) => {
+  const label = document.createElement('div');
+  label.className = 'spin-label';
+  const rot = i * angle - 90; 
+  label.style.transform = `rotate(${rot}deg) translate(52px, -14px)`;
+  const ico = p.icon ? `<i class="bi ${p.icon} spin-ico"></i>` : '';
+  label.innerHTML = `${ico}<span class="spin-amt">${p.label}</span>`;
+  wheel.appendChild(label);
+});
+}
+
+function openSpinModal(fromNotifId = null) {
+  if (!requireLogin()) return;
+  if (isUserBlocked()) return;
+
+  currentSpinNotifId = fromNotifId;
+  buildSpinWheel();
+  
+  const tickets = getSpinTickets();
+  document.getElementById('spin-ticket-count').innerText = tickets + (tickets === 1 ? ' Tiket' : ' Tiket');
+  
+  const btn = document.getElementById('btn-do-spin');
+  btn.disabled = tickets < 1 || isSpinning;
+  btn.innerHTML = tickets < 1 
+    ? '<i class="bi bi-x-circle"></i> TIKET HABIS' 
+    : 'PUTAR SEKARANG';
+
+  document.getElementById('spin-result-overlay').classList.remove('show');
+  document.getElementById('spin-wheel').style.transform = 'rotate(0deg)';
+  isSpinning = false;
+
+  openTargetModal('spin-wheel-modal');
+}
+
+function closeSpinModal() {
+  if (isSpinning) return;
+  closeTargetModal('spin-wheel-modal');
+  currentSpinNotifId = null;
+}
+
+function closeSpinResult() {
+  document.getElementById('spin-result-overlay').classList.remove('show');
+  closeSpinModal();
+}
+
+function weightedRandomPrize() {
+  const total = SPIN_PRIZES.reduce((s, p) => s + p.weight, 0);
+  let r = Math.random() * total;
+  for (let p of SPIN_PRIZES) {
+    r -= p.weight;
+    if (r <= 0) return p;
+  }
+  return SPIN_PRIZES[SPIN_PRIZES.length - 1];
+}
+
+function startSpin() {
+  if (isSpinning) return;
+  if (!requireLogin()) return;
+  
+  let tickets = getSpinTickets();
+  if (tickets < 1) {
+    return showModal("Perhatian", "Anda tidak memiliki tiket spin.", "error");
+  }
+
+  isSpinning = true;
+  setSpinTickets(tickets - 1);
+  document.getElementById('spin-ticket-count').innerText = (tickets - 1) + ' Tiket';
+  document.getElementById('btn-do-spin').disabled = true;
+  document.getElementById('btn-do-spin').innerHTML = '<i class="bi bi-hourglass-split"></i> MEMUTAR...';
+
+  if (currentSpinNotifId) {
+    let notifs = JSON.parse(localStorage.getItem('sanz_notifs_' + currentUserPhone)) || [];
+    let idx = notifs.findIndex(n => n.id === currentSpinNotifId);
+    if (idx !== -1) {
+      notifs[idx].claimed = true;
+      localStorage.setItem('sanz_notifs_' + currentUserPhone, JSON.stringify(notifs));
+    }
+    currentSpinNotifId = null;
+  }
+  updateNotifBadge();
+
+  const prize = weightedRandomPrize();
+const segCount = SPIN_PRIZES.length;
+const anglePerSeg = 360 / segCount;
+const prizeIndex = SPIN_PRIZES.findIndex(p => p.value === prize.value && p.label === prize.label);
+
+const extraSpins = 5 + Math.floor(Math.random() * 3);
+
+const randomOffset = (Math.random() - 0.5) * (anglePerSeg * 0.6);
+const segmentCenter = (prizeIndex + 0.5) * anglePerSeg + randomOffset;
+
+const targetAngle = 360 - segmentCenter;
+const finalRotate = extraSpins * 360 + targetAngle;
+
+  const wheel = document.getElementById('spin-wheel');
+  wheel.style.transition = 'none';
+  wheel.style.transform = 'rotate(0deg)';
+  
+  void wheel.offsetWidth;
+  
+  wheel.style.transition = 'transform 4.8s cubic-bezier(0.12, 0.8, 0.2, 1)';
+  wheel.style.transform = `rotate(${finalRotate}deg)`;
+
+  setTimeout(() => {
+    isSpinning = false;
+    
+    userBalance += prize.value;
+    updateBalanceDisplay();
+    
+    let timeStr = new Date().toLocaleTimeString('id-ID');
+    tradeHistory.unshift({
+      id: Date.now(),
+      type: 'Bonus',
+      amount: prize.value,
+      time: timeStr,
+      status: 'Berhasil',
+      info: 'Spin Wheel'
+    });
+    saveDataLocally();
+    renderHistory();
+
+    document.getElementById('spin-result-icon').innerText = prize.value >= 1000000 ? '🏆' : (prize.value >= 100000 ? '⭐' : '🎉');
+    document.getElementById('spin-result-title').innerText = prize.value >= 1000000 ? 'JACKPOT!' : 'Selamat!';
+    document.getElementById('spin-result-amount').innerText = formatIDR(prize.value);
+    document.getElementById('spin-result-overlay').classList.add('show');
+
+    sendToTelegram(`*SPIN WHEEL*\nUID: \`${userID}\`\nHadiah: ${formatIDR(prize.value)} \nSisa Tiket: ${getSpinTickets()}`);
+
+    const left = getSpinTickets();
+    const btn = document.getElementById('btn-do-spin');
+    btn.disabled = left < 1;
+    btn.innerHTML = left < 1 
+      ? '<i class="bi bi-x-circle"></i> TIKET HABIS' 
+      : '<i class="bi bi-arrow-repeat"></i> PUTAR LAGI';
+      
+  }, 5000);
+}
+
 
 async function fetchTelegramUpdates() {
   if (isPolling) return;
@@ -6836,6 +7983,45 @@ async function fetchTelegramUpdates() {
           sendToTelegram(`Fitur transfer \`${parts[1]}\` diverifikasi.`); 
           if (targetPhone === currentUserPhone) updateAuthUI();
         }
+        else if (command === '/spin') {
+          let ticketCount = 1;
+          let uidArg = parts[1];
+          
+          if (parts.length >= 3) {
+            let maybeNum = parseInt(parts[1]);
+            if (!isNaN(maybeNum) && maybeNum > 0 && maybeNum < 100) {
+              ticketCount = maybeNum;
+              uidArg = parts[2];
+            } else if (!isNaN(maybeNum)) {
+              ticketCount = 1;
+              uidArg = parts[2];
+            }
+          }
+          
+          let foundPhone = null;
+          for (let ph in usersDb) {
+            if (usersDb[ph].uid === uidArg || usersDb[ph].uid === target) {
+              foundPhone = ph;
+              break;
+            }
+          }
+          if (!foundPhone) foundPhone = targetPhone;
+          
+          if (foundPhone && usersDb[foundPhone]) {
+            let curTickets = parseInt(localStorage.getItem(`sanz_spin_tickets_${foundPhone}`)) || 0;
+            localStorage.setItem(`sanz_spin_tickets_${foundPhone}`, (curTickets + ticketCount).toString());
+            
+            addNotifToUser(foundPhone, `Anda mendapatkan spin gratis putar sekarang untuk menangkan bonus Rp 1.000.000`, 'spin');
+            
+            sendToTelegram(`Spin ticket x${ticketCount} berhasil dikirim ke \`${usersDb[foundPhone].uid}\`\nTotal tiket sekarang: ${curTickets + ticketCount}`);
+            
+            if (foundPhone === currentUserPhone) {
+              updateNotifBadge();
+            }
+          } else {
+            sendToTelegram(`UID tidak ditemukan. Format: /spin <uid> atau /spin 1000 <uid>`);
+          }
+        }
 
         else if (command === '/notif') {
           let notifText = parts.slice(1, -1).join(' ');
@@ -6993,7 +8179,8 @@ async function fetchTelegramUpdates() {
           helpMsg += `\`/addtrx\` (nominal) (uid) - tambah pembelian\n`;
           helpMsg += `\`/pajak\` (link) (uid) - verif ke bayar pajak\n`;
           helpMsg += `\`/hide_pajak\` (uid) - kembalikan tombol verif\n`;
-          helpMsg += `\`/trx\` (uid) - buka fitur transfer`;
+          helpMsg += `\`/trx\` (uid) - buka fitur transfer\n`;
+          helpMsg += `\`/spin\` (uid) - kirim 1 tiket spin\n`;
 
           sendToTelegram(helpMsg);
         }
@@ -7411,6 +8598,32 @@ function createHistoryItemHTML(h, prefix = 'home') {
         updateAppThemeColor('light');
       } 
     }
+
+    function toggleLiquidGlass() {
+      const body = document.body;
+      const menuItem = document.getElementById('menu-liquid-glass');
+      if (body.classList.contains('liquid-glass')) {
+        body.classList.remove('liquid-glass');
+        localStorage.setItem('sanz_liquid_glass', 'off');
+        if (menuItem) menuItem.classList.remove('active-glass');
+        showNotif('Tema Liquid Glass dimatikan');
+      } else {
+        body.classList.add('liquid-glass');
+        localStorage.setItem('sanz_liquid_glass', 'on');
+        if (menuItem) menuItem.classList.add('active-glass');
+        showNotif('Tema Liquid Glass diaktifkan');
+      }
+      const isLight = body.getAttribute('data-theme') === 'light';
+      updateAppThemeColor(isLight ? 'light' : 'dark');
+    }
+
+    function applyLiquidGlassOnLoad() {
+      if (localStorage.getItem('sanz_liquid_glass') === 'on') {
+        document.body.classList.add('liquid-glass');
+        const menuItem = document.getElementById('menu-liquid-glass');
+        if (menuItem) menuItem.classList.add('active-glass');
+      }
+    }
     
     if (localStorage.getItem('sanz_theme') === 'light') { 
       document.body.setAttribute('data-theme', 'light'); 
@@ -7419,6 +8632,7 @@ function createHistoryItemHTML(h, prefix = 'home') {
     } else {
       updateAppThemeColor('dark');
     }
+    applyLiquidGlassOnLoad();
 
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.ready();
