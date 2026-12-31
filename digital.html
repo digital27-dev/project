@@ -1701,7 +1701,6 @@ img {
   padding: 22px 20px;
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.15);
   margin-bottom: 18px;
   color: #fff;
 }
@@ -2992,36 +2991,53 @@ body.liquid-glass[data-theme="light"] .wd-bank-card {
 }
 
 body.liquid-glass {
-  --bg-body: #0b0e14;
-  --bg-container: rgba(18, 22, 31, 0.4);
-  --bg-card: rgba(28, 33, 45, 0.42);
-  --bg-input: rgba(37, 43, 59, 0.45);
-  --border-color: rgba(255, 255, 255, 0.14);
-  --overlay: rgba(0, 0, 0, 0.5);
+  --bg-body: #05070f;
+  --bg-container: rgba(12, 16, 28, 0.35);
+  --bg-card: rgba(22, 28, 42, 0.38);
+  --bg-input: rgba(30, 38, 55, 0.42);
+  --border-color: rgba(100, 180, 255, 0.18);
+  --overlay: rgba(0, 0, 0, 0.55);
 }
 
 body.liquid-glass[data-theme="light"] {
-  --bg-body: #f1f5f9;
-  --bg-container: rgba(255, 255, 255, 0.5);
-  --bg-card: rgba(255, 255, 255, 0.52);
+  --bg-body: #e8f0fe;
+  --bg-container: rgba(255, 255, 255, 0.48);
+  --bg-card: rgba(255, 255, 255, 0.5);
   --bg-input: rgba(248, 250, 252, 0.55);
-  --border-color: rgba(0, 0, 0, 0.08);
+  --border-color: rgba(59, 130, 246, 0.2);
   --overlay: rgba(0, 0, 0, 0.3);
   --text-main: #0f172a;
   --text-muted: #64748b;
 }
 
 body.liquid-glass {
-  background: var(--bg-body) !important;
+  background-color: #05070f !important;
+  background-image:
+    linear-gradient(to bottom, transparent 0%, transparent 50%, rgba(0, 30, 60, 0.4) 100%),
+
+    radial-gradient(ellipse 0% 0% at 0% 0%, rgba(59, 130, 246, 0.25) 0%, transparent 0%),
+
+    linear-gradient(#06101c 100%) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+  position: relative;
+}
+
+body.liquid-glass[data-theme="light"] {
+  background-color: #e0eaf8 !important;
+  background-image:
+    linear-gradient(to bottom, transparent 0%, transparent 50%, rgba(200, 220, 255, 0.4) 100%),
+
+    radial-gradient(ellipse 0% 0% at 0% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 0%),
+    linear-gradient(#d6e4f5 100%) !important;
 }
 
 body.liquid-glass .app-container {
   background: transparent !important;
 }
 
-body.liquid-glass .top-bar,
-body.liquid-glass .sidenav,
 body.liquid-glass .balance-card,
+body.liquid-glass .wd-bank-card,
 body.liquid-glass .modal-content,
 body.liquid-glass .bottom-nav,
 body.liquid-glass .fs-item,
@@ -3034,7 +3050,6 @@ body.liquid-glass .testimoni-card,
 body.liquid-glass .dwn-stat-card,
 body.liquid-glass .dwn-card,
 body.liquid-glass .spin-modal-content,
-body.liquid-glass .spin-header,
 body.liquid-glass .spin-ticket-info,
 body.liquid-glass .spin-result-box,
 body.liquid-glass .select-modal-content,
@@ -3042,12 +3057,20 @@ body.liquid-glass .fake-er-item,
 body.liquid-glass .receipt-box,
 body.liquid-glass .toast-notif,
 body.liquid-glass .pin-lock-overlay,
-body.liquid-glass .help-modal-fullscreen,
 body.liquid-glass .history-modal-content {
   background: var(--bg-card) !important;
   backdrop-filter: blur(28px) saturate(160%);
   -webkit-backdrop-filter: blur(28px) saturate(160%);
   border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+}
+
+body.liquid-glass .top-bar,
+body.liquid-glass .sidenav {
+background: var(--bg-card) !important;
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border-bottom: 1px solid var(--border-color) !important;
   box-shadow: none !important;
 }
 
@@ -3068,10 +3091,10 @@ body.liquid-glass .custom-select-trigger,
 body.liquid-glass .key-btn,
 body.liquid-glass .quick-nominal-btn,
 body.liquid-glass .cf-captcha-box {
-  background: rgba(28, 33, 45, 0.42) !important;
+  background: rgba(22, 28, 42, 0.38) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid var(--border-color) !important;
   box-shadow: none !important;
 }
 
@@ -3135,7 +3158,7 @@ body.liquid-glass .modal-overlay {
 
 body.liquid-glass .banner-slider,
 body.liquid-glass .banner-slides img {
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--border-color);
   box-shadow: none !important;
 }
 
