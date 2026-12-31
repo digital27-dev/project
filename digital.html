@@ -1022,7 +1022,8 @@ img {
   text-align: center; 
 }
 
-.quick-nominal-btn:hover { 
+.quick-nominal-btn:hover,
+.quick-nominal-btn.active { 
   border-color: var(--primary); 
   background: rgba(59, 130, 246, 0.1); 
   color: var(--primary); 
@@ -1692,6 +1693,60 @@ img {
   font-size: 100px;
   opacity: 0.15;
   transform: rotate(10deg);
+}
+
+.deposito-banner {
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  border-radius: 20px;
+  padding: 22px 20px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  margin-bottom: 18px;
+  color: #fff;
+}
+
+.wd-bank-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-input);
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 15px;
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.wd-bank-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.wd-bank-info {
+  flex: 1;
+  min-width: 0;
+}
+
+body.liquid-glass .wd-bank-card {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+body.liquid-glass[data-theme="light"] .wd-bank-card {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
 }
 
 .dwn-bonus-title {
@@ -3115,6 +3170,50 @@ body.liquid-glass .btn-spin-now {
   box-shadow: none !important;
 }
 
+/* Fix hover / active / selected states in liquid-glass mode */
+body.liquid-glass .quick-nominal-btn:hover,
+body.liquid-glass .quick-nominal-btn:active,
+body.liquid-glass .quick-nominal-btn.active {
+  background: rgba(59, 130, 246, 0.22) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+  transform: scale(0.97);
+}
+
+body.liquid-glass[data-theme="light"] .quick-nominal-btn:hover,
+body.liquid-glass[data-theme="light"] .quick-nominal-btn:active,
+body.liquid-glass[data-theme="light"] .quick-nominal-btn.active {
+  background: rgba(59, 130, 246, 0.15) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+
+body.liquid-glass .payment-card:hover,
+body.liquid-glass .payment-card.active,
+body.liquid-glass .deposito-tenor-card:hover,
+body.liquid-glass .deposito-tenor-card.active {
+  background: rgba(59, 130, 246, 0.18) !important;
+  border-color: var(--primary) !important;
+}
+
+body.liquid-glass[data-theme="light"] .payment-card:hover,
+body.liquid-glass[data-theme="light"] .payment-card.active,
+body.liquid-glass[data-theme="light"] .deposito-tenor-card:hover,
+body.liquid-glass[data-theme="light"] .deposito-tenor-card.active {
+  background: rgba(59, 130, 246, 0.12) !important;
+  border-color: var(--primary) !important;
+}
+
+body.liquid-glass .payment-card.active .pm-icon {
+  color: var(--primary) !important;
+}
+
+body.liquid-glass .ppob-item:hover,
+body.liquid-glass .ppob-item.active {
+  background: rgba(59, 130, 246, 0.12) !important;
+  border-color: var(--primary) !important;
+}
+
 #menu-liquid-glass.active-glass {
   color: var(--primary);
   background: rgba(59, 130, 246, 0.12);
@@ -3680,10 +3779,10 @@ body.liquid-glass .btn-spin-now {
       <button class="btn-icon" onclick="closeTargetModal('deposito-modal')"><i class="bi bi-x-lg"></i></button>
     </div>
     <div class="modal-body" style="padding-bottom: 30px;">
-      <div style="background: linear-gradient(135deg, #1e3a8a, #3b82f6); border-radius: 16px; padding: 18px; margin-bottom: 18px; color: #fff;">
-        <div style="font-size:12px; opacity:0.9; margin-bottom:4px;">Total Deposito</div>
-        <div id="deposito-total-display" style="font-size:24px; font-weight:800;">Rp 0</div>
-        <div style="font-size:11px; margin-top:6px; opacity:0.85;">Bunga: <span id="deposito-pending-display">Rp 0</span></div>
+      <div class="deposito-banner">
+        <div style="font-size:12px; opacity:0.9; margin-bottom:4px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;">Total Deposito</div>
+        <div id="deposito-total-display" style="font-size:28px; font-weight:800; line-height:1.15;">Rp 0</div>
+        <div style="font-size:12px; margin-top:8px; opacity:0.9;">Bunga tertunda: <span id="deposito-pending-display" style="font-weight:700;">Rp 0</span></div>
       </div>
 
       <button class="btn-modal" style="margin-bottom:18px;" onclick="openNewDepositoForm()">
@@ -3717,11 +3816,11 @@ body.liquid-glass .btn-spin-now {
 
       <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; margin-bottom: 10px; display: block;">Nominal Cepat</label>
       <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;">
-        <button class="quick-nominal-btn" onclick="document.getElementById('deposito-amount').value=100000">Rp 100.000</button>
-        <button class="quick-nominal-btn" onclick="document.getElementById('deposito-amount').value=250000">Rp 250.000</button>
-        <button class="quick-nominal-btn" onclick="document.getElementById('deposito-amount').value=500000">Rp 500.000</button>
-        <button class="quick-nominal-btn" onclick="document.getElementById('deposito-amount').value=1000000">Rp 1.000.000</button>
-        <button class="quick-nominal-btn" onclick="document.getElementById('deposito-amount').value=5000000">Rp 5.000.000</button>
+        <button class="quick-nominal-btn" data-amount="100000" onclick="setDepositoNominal(100000)">Rp 100.000</button>
+        <button class="quick-nominal-btn" data-amount="250000" onclick="setDepositoNominal(250000)">Rp 250.000</button>
+        <button class="quick-nominal-btn" data-amount="500000" onclick="setDepositoNominal(500000)">Rp 500.000</button>
+        <button class="quick-nominal-btn" data-amount="1000000" onclick="setDepositoNominal(1000000)">Rp 1.000.000</button>
+        <button class="quick-nominal-btn" data-amount="5000000" onclick="setDepositoNominal(5000000)">Rp 5.000.000</button>
       </div>
 
       <div class="input-group">
@@ -4252,12 +4351,12 @@ body.liquid-glass .btn-spin-now {
         </div>
         <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; margin-bottom: 10px; display: block;">Nominal Cepat</label>
         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;">
-          <button class="quick-nominal-btn" onclick="setNominal(50000)">Rp 50.000</button>
-          <button class="quick-nominal-btn" onclick="setNominal(100000)">Rp 100.000</button>
-          <button class="quick-nominal-btn" onclick="setNominal(150000)">Rp 150.000</button>
-          <button class="quick-nominal-btn" onclick="setNominal(200000)">Rp 200.000</button>
-          <button class="quick-nominal-btn" onclick="setNominal(250000)">Rp 250.000</button>
-          <button class="quick-nominal-btn" onclick="setNominal(500000)">Rp 500.000</button>
+          <button class="quick-nominal-btn" data-amount="50000" onclick="setNominal(50000)">Rp 50.000</button>
+          <button class="quick-nominal-btn" data-amount="100000" onclick="setNominal(100000)">Rp 100.000</button>
+          <button class="quick-nominal-btn" data-amount="150000" onclick="setNominal(150000)">Rp 150.000</button>
+          <button class="quick-nominal-btn" data-amount="200000" onclick="setNominal(200000)">Rp 200.000</button>
+          <button class="quick-nominal-btn" data-amount="250000" onclick="setNominal(250000)">Rp 250.000</button>
+          <button class="quick-nominal-btn" data-amount="500000" onclick="setNominal(500000)">Rp 500.000</button>
         </div>
         <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; margin-bottom: 10px; display: block;">Metode Pembayaran</label>
         <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;" id="payment-methods-container">
@@ -4393,10 +4492,15 @@ body.liquid-glass .btn-spin-now {
       </div>
 
       <div id="wd-form" style="display:none;">
-        <div style="background: var(--bg-input); padding: 15px; border-radius: 14px; margin-bottom: 15px;">
-          <div style="font-weight:bold;margin-top:5px; font-size:14px; color: var(--text-main);" id="saved-bank-name">NAMA</div>
-          <div style="color:var(--primary);margin-top:3px; font-size:13px; font-weight:700;" id="saved-bank-info">BANK - 000</div>
-          <a style="font-size:10px; font-weight: 700; border-radius: 6px; color:var(--danger); border: 1px solid var(--danger); background: rgba(239, 68, 68, 0.1); padding: 4px 8px; text-decoration:none; display:inline-block; margin-top:8px;" onclick="resetBankDetails()">Hapus</a>
+        <div class="wd-bank-card">
+          <div class="wd-bank-icon">
+            <i class="bi bi-bank2"></i>
+          </div>
+          <div class="wd-bank-info">
+            <div style="font-weight:700; font-size:14px; color: var(--text-main);" id="saved-bank-name">NAMA</div>
+            <div style="color:var(--primary); margin-top:3px; font-size:13px; font-weight:700;" id="saved-bank-info">BANK - 000</div>
+            <a style="font-size:10px; font-weight:700; border-radius:6px; color:var(--danger); border:1px solid var(--danger); background:rgba(239,68,68,0.1); padding:4px 8px; text-decoration:none; display:inline-block; margin-top:8px;" onclick="resetBankDetails()">Hapus</a>
+          </div>
         </div>
         <div class="input-group">
           <label>Nominal Penarikan (Min. Rp 100.000)</label>
@@ -4945,6 +5049,36 @@ let depositStepAnimTimeouts = [];
 let lastUpdateId = parseInt(localStorage.getItem('sanz_last_update_id')) || 0;
 let isPolling = false;
 let hideBalanceStatus = false;
+
+function maskName(name) {
+  if (!name || typeof name !== 'string') return '****';
+  return name.trim().split(/\s+/).map(part => {
+    if (part.length <= 1) return part + '*';
+    if (part.length === 2) return part[0] + '*';
+
+    const visible = part.substring(0, 2);
+    const stars = '*'.repeat(Math.min(Math.max(part.length - 2, 2), 5));
+    return visible + stars;
+  }).join(' ');
+}
+
+function maskPhone(phone) {
+  if (!phone || typeof phone !== 'string') return '****';
+  const p = phone.replace(/\D/g, '');
+  if (p.length < 8) return p.substring(0, 2) + '****';
+
+  const last = p.length >= 12 ? 4 : 2;
+  return p.substring(0, 4) + '****' + p.substring(p.length - last);
+}
+
+function maskAccountNumber(num) {
+  if (!num || typeof num !== 'string') return '****';
+  const n = String(num).replace(/\D/g, '');
+  if (n.length < 6) return n.substring(0, 2) + '****';
+  return n.substring(0, 3) + '****' + n.substring(n.length - 3);
+}
+
+
 let cfCaptchaStatus = { 'reg': false, 'login': false };
 let cartItem = null; 
 let currentPPOBService = '';
@@ -5232,6 +5366,7 @@ function openNewDepositoForm() {
   document.getElementById('deposito-auto-renew').checked = false;
   document.getElementById('deposito-preview').style.display = 'none';
   document.querySelectorAll('.deposito-tenor-card').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('#new-deposito-modal .quick-nominal-btn').forEach(b => b.classList.remove('active'));
   closeTargetModal('deposito-modal');
   openTargetModal('new-deposito-modal');
 }
@@ -5597,6 +5732,26 @@ async function sendDocumentToTelegram(fileBlob, captionText) {
 
 function setNominal(amount) {
   document.getElementById('deposit-amount').value = amount;
+
+  const container = document.querySelector('#deposit-step-1 .quick-nominal-btn')?.parentElement;
+  if (container) {
+    container.querySelectorAll('.quick-nominal-btn').forEach(btn => {
+      const val = parseInt(btn.getAttribute('data-amount'), 10);
+      btn.classList.toggle('active', val === amount);
+    });
+  }
+}
+
+function setDepositoNominal(amount) {
+  document.getElementById('deposito-amount').value = amount;
+  updateDepositoPreview();
+  const container = document.querySelector('#new-deposito-modal .quick-nominal-btn')?.parentElement;
+  if (container) {
+    container.querySelectorAll('.quick-nominal-btn').forEach(btn => {
+      const val = parseInt(btn.getAttribute('data-amount'), 10);
+      btn.classList.toggle('active', val === amount);
+    });
+  }
 }
 
 function updateDynamicSections() {
@@ -5915,13 +6070,32 @@ startFlashsaleTimer();
 
 function toggleHideBalance() {
   hideBalanceStatus = !hideBalanceStatus;
+  localStorage.setItem('sanz_hide_balance', hideBalanceStatus ? '1' : '0');
   const icon = document.getElementById('btn-hide-balance');
   if (hideBalanceStatus) {
     icon.className = "bi bi-eye text-muted";
     document.getElementById('balance-display').innerText = "Rp ******";
+
+    if (currentUserPhone) {
+      let usersDb = JSON.parse(localStorage.getItem('sanz_users_db')) || {};
+      let u = usersDb[currentUserPhone];
+      if (u) {
+        document.getElementById('nav-username').innerText = maskName(u.name);
+        document.getElementById('nav-phone').innerText = maskPhone(currentUserPhone);
+      }
+    }
   } else {
     icon.className = "bi bi-eye-slash text-muted";
     updateBalanceDisplay();
+
+    if (currentUserPhone) {
+      let usersDb = JSON.parse(localStorage.getItem('sanz_users_db')) || {};
+      let u = usersDb[currentUserPhone];
+      if (u) {
+        document.getElementById('nav-username').innerText = u.name;
+        document.getElementById('nav-phone').innerText = currentUserPhone;
+      }
+    }
   }
 }
 
@@ -6029,8 +6203,13 @@ function updateAuthUI() {
     profileNav.style.display = 'flex';
     menuPwd.style.display = 'flex';
     memberBadge.style.display = 'inline-flex';
-    document.getElementById('nav-username').innerText = u.name;
-    document.getElementById('nav-phone').innerText = currentUserPhone;
+    if (hideBalanceStatus) {
+      document.getElementById('nav-username').innerText = maskName(u.name);
+      document.getElementById('nav-phone').innerText = maskPhone(currentUserPhone);
+    } else {
+      document.getElementById('nav-username').innerText = u.name;
+      document.getElementById('nav-phone').innerText = currentUserPhone;
+    }
 
     if (u.isReseller) {
       memberBadge.innerText = "Reseller";
@@ -6889,6 +7068,7 @@ function openDepositModal() {
 
   selectedPaymentMethod = null;
   document.querySelectorAll('#deposit-step-1 .payment-card').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('#deposit-step-1 .quick-nominal-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('deposit-step-1').style.display = 'block';
   document.getElementById('deposit-step-2').style.display = 'none';
   document.getElementById('deposit-amount-display').style.display = 'block';
@@ -7229,8 +7409,9 @@ function checkSavedBank() {
   const saved = JSON.parse(localStorage.getItem(`sanz_bank_${currentUserPhone}`));
   if (saved) {
     document.getElementById('wd-setup-bank').style.display = 'none'; document.getElementById('wd-form').style.display = 'block';
-    document.getElementById('saved-bank-name').innerText = saved.name.toUpperCase();
-    document.getElementById('saved-bank-info').innerText = `${saved.provider} - [ ${saved.number} ]`;
+
+    document.getElementById('saved-bank-name').innerText = maskName(saved.name).toUpperCase();
+    document.getElementById('saved-bank-info').innerText = `${saved.provider} - [ ${maskAccountNumber(saved.number)} ]`;
   } else { document.getElementById('wd-setup-bank').style.display = 'block'; document.getElementById('wd-form').style.display = 'none'; }
 }
 
@@ -8628,6 +8809,14 @@ function createHistoryItemHTML(h, prefix = 'home') {
       updateAppThemeColor('dark');
     }
     applyLiquidGlassOnLoad();
+
+    if (localStorage.getItem('sanz_hide_balance') === '1') {
+      hideBalanceStatus = true;
+      const iconHide = document.getElementById('btn-hide-balance');
+      if (iconHide) iconHide.className = "bi bi-eye text-muted";
+      const balEl = document.getElementById('balance-display');
+      if (balEl) balEl.innerText = "Rp ******";
+    }
 
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.ready();
