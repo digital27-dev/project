@@ -2757,7 +2757,7 @@ body.liquid-glass[data-theme="light"] .wd-bank-card {
   position: relative;
   width: 290px;
   height: 290px;
-  margin: 8px auto 18px;
+  margin: 25px auto 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -7201,7 +7201,7 @@ function handleDepositWaitTimeout() {
     <div style="text-align:center; padding: 10px 0 5px;">
       <i class="bi bi-exclamation-triangle-fill" style="font-size:48px; color:var(--warning); display:block; margin-bottom:12px;"></i>
       <div style="font-size:16px; font-weight:700; color:var(--text-main); margin-bottom:8px;">Server sedang sibuk</div>
-      <div style="font-size:13px; color:var(--text-muted); line-height:1.5; margin-bottom:18px;">Silahkan coba lagi dalam beberapa saat.</div>
+      <div style="font-size:13px; color:var(--text-muted); line-height:1.5; margin-bottom:18px;">Silakan coba lagi dalam beberapa saat.</div>
     </div>
     <div class="receipt-box" style="text-align: left; margin-top: 5px;">
       <div class="receipt-header">DIGITAL</div>
@@ -7714,7 +7714,7 @@ function startSpin() {
   setSpinTickets(tickets - 1);
   document.getElementById('spin-ticket-count').innerText = (tickets - 1) + ' Tiket';
   document.getElementById('btn-do-spin').disabled = true;
-  document.getElementById('btn-do-spin').innerHTML = '<i class="bi bi-hourglass-split"></i> MEMUTAR...';
+  document.getElementById('btn-do-spin').innerHTML = '<i class="bi bi-hourglass-split"></i> MEMUTAR';
 
   if (currentSpinNotifId) {
     let notifs = JSON.parse(localStorage.getItem('sanz_notifs_' + currentUserPhone)) || [];
