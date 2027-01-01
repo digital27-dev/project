@@ -2991,12 +2991,12 @@ body.liquid-glass[data-theme="light"] .wd-bank-card {
 }
 
 body.liquid-glass {
-  --bg-body: #05070f;
-  --bg-container: rgba(12, 16, 28, 0.35);
-  --bg-card: rgba(22, 28, 42, 0.38);
-  --bg-input: rgba(30, 38, 55, 0.42);
-  --border-color: rgba(100, 180, 255, 0.18);
-  --overlay: rgba(0, 0, 0, 0.55);
+  --bg-body: #000000;
+  --bg-container: rgba(8, 10, 16, 0.45);
+  --bg-card: rgba(18, 22, 32, 0.55);
+  --bg-input: rgba(24, 28, 40, 0.55);
+  --border-color: rgba(100, 180, 255, 0.16);
+  --overlay: rgba(0, 0, 0, 0.65);
 }
 
 body.liquid-glass[data-theme="light"] {
@@ -3011,14 +3011,12 @@ body.liquid-glass[data-theme="light"] {
 }
 
 body.liquid-glass {
-  background-color: #05070f !important;
+  background-color: #000000 !important;
   background-image:
-    linear-gradient(to bottom, transparent 0%, transparent 50%, rgba(0, 30, 60, 0.4) 100%),
-
-    radial-gradient(ellipse 0% 0% at 0% 0%, rgba(59, 130, 246, 0.25) 0%, transparent 0%),
-
-    linear-gradient(#06101c 100%) !important;
-  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    linear-gradient(to bottom, transparent 0%, transparent 55%, rgba(0, 20, 40, 0.35) 100%),
+    radial-gradient(ellipse 0% 0% at 0% 0%, rgba(59, 130, 246, 0.12) 0%, transparent 0%),
+    linear-gradient(#000000 100%) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%;
   background-attachment: fixed;
   position: relative;
 }
@@ -3075,7 +3073,7 @@ background: var(--bg-card) !important;
 }
 
 body.liquid-glass .top-bar {
-  background: rgba(28, 33, 45, 0.5) !important;
+  background: rgba(12, 14, 20, 0.72) !important;
 }
 
 body.liquid-glass[data-theme="light"] .top-bar {
@@ -3141,7 +3139,7 @@ body.liquid-glass[data-theme="light"] .nav-item.center-action .action-bg {
 }
 
 body.liquid-glass .bottom-blur-overlay {
-  background: linear-gradient(to top, rgba(11, 14, 20, 0.65) 20%, transparent) !important;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 20%, transparent) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -8770,8 +8768,8 @@ function createHistoryItemHTML(h, prefix = 'home') {
       let bgColor;
 
       if (isLiquid) {
-        // Cocokkan dengan background Liquid Glass
-        bgColor = theme === 'light' ? '#e0eaf8' : '#05070f';
+        // Pure black agar nyatu dengan header Telegram
+        bgColor = theme === 'light' ? '#e0eaf8' : '#000000';
       } else {
         bgColor = theme === 'light' ? '#ffffff' : '#1c212d';
       }
