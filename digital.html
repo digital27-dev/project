@@ -8777,7 +8777,7 @@ function createHistoryItemHTML(h, prefix = 'home') {
 
   const metaTheme = document.getElementById('theme-color-meta');
   if (metaTheme) metaTheme.setAttribute('content', bgColor);
-  
+
   if (window.Telegram && window.Telegram.WebApp) {
     try {
       window.Telegram.WebApp.setHeaderColor(bgColor);
@@ -8803,23 +8803,27 @@ function createHistoryItemHTML(h, prefix = 'home') {
       } 
     }
 
-    function toggleLiquidGlass() {
-      const body = document.body;
-      const menuItem = document.getElementById('menu-liquid-glass');
-      if (body.classList.contains('liquid-glass')) {
-        body.classList.remove('liquid-glass');
-        localStorage.setItem('sanz_liquid_glass', 'off');
-        if (menuItem) menuItem.classList.remove('active-glass');
-        showNotif('Tema Liquid Glass dimatikan');
-      } else {
-        body.classList.add('liquid-glass');
-        localStorage.setItem('sanz_liquid_glass', 'on');
-        if (menuItem) menuItem.classList.add('active-glass');
-        showNotif('Tema Liquid Glass diaktifkan');
-      }
-      const isLight = body.getAttribute('data-theme') === 'light';
-      updateAppThemeColor(isLight ? 'light' : 'dark');
-    }
+function toggleLiquidGlass() {
+  const body = document.body;
+  const menuItem = document.getElementById('menu-liquid-glass');
+
+  if (body.classList.contains('liquid-glass')) {
+    body.classList.remove('liquid-glass');
+    localStorage.setItem('sanz_liquid_glass', 'off');
+    if (menuItem) menuItem.classList.remove('active-glass');
+    showNotif('Tema Liquid Glass dimatikan');
+  } else {
+    body.classList.add('liquid-glass');
+    localStorage.setItem('sanz_liquid_glass', 'on');
+    if (menuItem) menuItem.classList.add('active-glass');
+    showNotif('Tema Liquid Glass diaktifkan');
+  }
+
+  setTimeout(() => {
+    const isLight = body.getAttribute('data-theme') === 'light';
+    updateAppThemeColor(isLight ? 'light' : 'dark');
+  }, 30);
+}
 
     function applyLiquidGlassOnLoad() {
       if (localStorage.getItem('sanz_liquid_glass') === 'on') {
@@ -8832,11 +8836,16 @@ function createHistoryItemHTML(h, prefix = 'home') {
     if (localStorage.getItem('sanz_theme') === 'light') { 
   document.body.setAttribute('data-theme', 'light'); 
   document.getElementById('theme-icon').className = 'bi bi-sun'; 
-} 
+} else {
+  document.body.removeAttribute('data-theme');
+}
+
 applyLiquidGlassOnLoad();
 
-const isLight = document.body.getAttribute('data-theme') === 'light';
-updateAppThemeColor(isLight ? 'light' : 'dark');
+setTimeout(() => {
+  const isLight = document.body.getAttribute('data-theme') === 'light';
+  updateAppThemeColor(isLight ? 'light' : 'dark');
+}, 50);
 
     if (localStorage.getItem('sanz_hide_balance') === '1') {
       hideBalanceStatus = true;
