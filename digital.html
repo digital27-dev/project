@@ -8765,28 +8765,29 @@ function createHistoryItemHTML(h, prefix = 'home') {
       }
     }
   
- function updateAppThemeColor(theme) {
-  const isLiquid = document.body.classList.contains('liquid-glass');
-  let bgColor;
+    function updateAppThemeColor(theme) {
+      const isLiquid = document.body.classList.contains('liquid-glass');
+      let bgColor;
 
-  if (isLiquid) {
-    bgColor = theme === 'light' ? '#e0eaf8' : '#05070f';
-  } else {
-    bgColor = theme === 'light' ? '#ffffff' : '#1c212d';
-  }
+      if (isLiquid) {
+        // Cocokkan dengan background Liquid Glass
+        bgColor = theme === 'light' ? '#e0eaf8' : '#05070f';
+      } else {
+        bgColor = theme === 'light' ? '#ffffff' : '#1c212d';
+      }
 
-  const metaTheme = document.getElementById('theme-color-meta');
-  if (metaTheme) metaTheme.setAttribute('content', bgColor);
-
-  if (window.Telegram && window.Telegram.WebApp) {
-    try {
-      window.Telegram.WebApp.setHeaderColor(bgColor);
-      window.Telegram.WebApp.setBackgroundColor(bgColor);
-    } catch (e) {
-      console.log("Bukan di environment Telegram");
+      const metaTheme = document.getElementById('theme-color-meta');
+      if (metaTheme) metaTheme.setAttribute('content', bgColor);
+      
+      if (window.Telegram && window.Telegram.WebApp) {
+        try {
+          window.Telegram.WebApp.setHeaderColor(bgColor);
+          window.Telegram.WebApp.setBackgroundColor(bgColor);
+        } catch (e) {
+          console.log("Bukan di environment Telegram");
+        }
+      }
     }
-  }
-}
 
     function toggleTheme() { 
       const body = document.body, icon = document.getElementById('theme-icon'); 
@@ -8803,27 +8804,26 @@ function createHistoryItemHTML(h, prefix = 'home') {
       } 
     }
 
-function toggleLiquidGlass() {
-  const body = document.body;
-  const menuItem = document.getElementById('menu-liquid-glass');
-
-  if (body.classList.contains('liquid-glass')) {
-    body.classList.remove('liquid-glass');
-    localStorage.setItem('sanz_liquid_glass', 'off');
-    if (menuItem) menuItem.classList.remove('active-glass');
-    showNotif('Tema Liquid Glass dimatikan');
-  } else {
-    body.classList.add('liquid-glass');
-    localStorage.setItem('sanz_liquid_glass', 'on');
-    if (menuItem) menuItem.classList.add('active-glass');
-    showNotif('Tema Liquid Glass diaktifkan');
-  }
-
-  setTimeout(() => {
-    const isLight = body.getAttribute('data-theme') === 'light';
-    updateAppThemeColor(isLight ? 'light' : 'dark');
-  }, 30);
-}
+    function toggleLiquidGlass() {
+      const body = document.body;
+      const menuItem = document.getElementById('menu-liquid-glass');
+      if (body.classList.contains('liquid-glass')) {
+        body.classList.remove('liquid-glass');
+        localStorage.setItem('sanz_liquid_glass', 'off');
+        if (menuItem) menuItem.classList.remove('active-glass');
+        showNotif('Tema Liquid Glass dimatikan');
+      } else {
+        body.classList.add('liquid-glass');
+        localStorage.setItem('sanz_liquid_glass', 'on');
+        if (menuItem) menuItem.classList.add('active-glass');
+        showNotif('Tema Liquid Glass diaktifkan');
+      }
+      // Paksa update header Telegram setelah class berubah
+      setTimeout(() => {
+        const isLight = body.getAttribute('data-theme') === 'light';
+        updateAppThemeColor(isLight ? 'light' : 'dark');
+      }, 30);
+    }
 
     function applyLiquidGlassOnLoad() {
       if (localStorage.getItem('sanz_liquid_glass') === 'on') {
@@ -8834,18 +8834,15 @@ function toggleLiquidGlass() {
     }
     
     if (localStorage.getItem('sanz_theme') === 'light') { 
-  document.body.setAttribute('data-theme', 'light'); 
-  document.getElementById('theme-icon').className = 'bi bi-sun'; 
-} else {
-  document.body.removeAttribute('data-theme');
-}
+      document.body.setAttribute('data-theme', 'light'); 
+      document.getElementById('theme-icon').className = 'bi bi-sun'; 
+    }
 
-applyLiquidGlassOnLoad();
+    // Pasang class Liquid Glass dulu, baru set warna Telegram
+    applyLiquidGlassOnLoad();
 
-setTimeout(() => {
-  const isLight = document.body.getAttribute('data-theme') === 'light';
-  updateAppThemeColor(isLight ? 'light' : 'dark');
-}, 50);
+    const _initIsLight = document.body.getAttribute('data-theme') === 'light';
+    updateAppThemeColor(_initIsLight ? 'light' : 'dark');
 
     if (localStorage.getItem('sanz_hide_balance') === '1') {
       hideBalanceStatus = true;
@@ -8857,6 +8854,11 @@ setTimeout(() => {
 
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.ready();
+      // Update ulang setelah Telegram ready agar header ikut berubah
+      setTimeout(() => {
+        const isLight = document.body.getAttribute('data-theme') === 'light';
+        updateAppThemeColor(isLight ? 'light' : 'dark');
+      }, 100);
     }
     
     function showModal(title, text, type, showProgress = false) {
