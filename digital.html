@@ -8765,21 +8765,28 @@ function createHistoryItemHTML(h, prefix = 'home') {
       }
     }
   
-    function updateAppThemeColor(theme) {
-      const bgColor = theme === 'light' ? '#ffffff' : '#1c212d'; 
+ function updateAppThemeColor(theme) {
+  const isLiquid = document.body.classList.contains('liquid-glass');
+  let bgColor;
+
+  if (isLiquid) {
+    bgColor = theme === 'light' ? '#e0eaf8' : '#05070f';
+  } else {
+    bgColor = theme === 'light' ? '#ffffff' : '#1c212d';
+  }
+
+  const metaTheme = document.getElementById('theme-color-meta');
+  if (metaTheme) metaTheme.setAttribute('content', bgColor);
   
-      const metaTheme = document.getElementById('theme-color-meta');
-      if (metaTheme) metaTheme.setAttribute('content', bgColor);
-      
-      if (window.Telegram && window.Telegram.WebApp) {
-        try {
-          window.Telegram.WebApp.setHeaderColor(bgColor);
-          window.Telegram.WebApp.setBackgroundColor(bgColor);
-        } catch (e) {
-          console.log("Bukan di environment Telegram");
-        }
-      }
+  if (window.Telegram && window.Telegram.WebApp) {
+    try {
+      window.Telegram.WebApp.setHeaderColor(bgColor);
+      window.Telegram.WebApp.setBackgroundColor(bgColor);
+    } catch (e) {
+      console.log("Bukan di environment Telegram");
     }
+  }
+}
 
     function toggleTheme() { 
       const body = document.body, icon = document.getElementById('theme-icon'); 
@@ -8823,13 +8830,13 @@ function createHistoryItemHTML(h, prefix = 'home') {
     }
     
     if (localStorage.getItem('sanz_theme') === 'light') { 
-      document.body.setAttribute('data-theme', 'light'); 
-      document.getElementById('theme-icon').className = 'bi bi-sun'; 
-      updateAppThemeColor('light');
-    } else {
-      updateAppThemeColor('dark');
-    }
-    applyLiquidGlassOnLoad();
+  document.body.setAttribute('data-theme', 'light'); 
+  document.getElementById('theme-icon').className = 'bi bi-sun'; 
+} 
+applyLiquidGlassOnLoad();
+
+const isLight = document.body.getAttribute('data-theme') === 'light';
+updateAppThemeColor(isLight ? 'light' : 'dark');
 
     if (localStorage.getItem('sanz_hide_balance') === '1') {
       hideBalanceStatus = true;
